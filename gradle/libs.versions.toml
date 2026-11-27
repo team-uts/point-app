@@ -1,6 +1,6 @@
 [versions]
-payment-convention = "0.2.0"
-payment-shared = "0.8.2"
+payment-convention = "0.2.2"
+payment-shared = "0.8.9"
 
 java = "21"
 kotlin = "2.3.21"
@@ -18,8 +18,15 @@ flywaydb = "13.2.0"
 
 spotless = "8.10.4"
 
+# cache
+redisson = "4.8.0"
+apache-pool = "2.13.1"
+
 easyRandom = "6.0.1"
 mockito = "5.23.0"
+
+google-osdetector = "1.7.3"
+netty-resolver-dnsNativeMacos = "4.2.20.Final"
 
 [plugins]
 teamuts-paymentConvention = { id = "dev.teamuts.gradle.payment-convention", version.ref = "payment-convention" }
@@ -34,6 +41,8 @@ kotlin-kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" }
 
 flyway = { id = "org.flywaydb.flyway", version.ref = "flywaydb" }
 spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
+
+google-osdetector = { id = "com.google.osdetector", version.ref = "google-osdetector" }
 
 [libraries]
 teamuts-payment-shared = { module = "dev.teamuts.shared:payment-shared", version.ref = "payment-shared" }
@@ -51,8 +60,11 @@ spring-boot-starter-data-jpa = { module = "org.springframework.boot:spring-boot-
 spring-boot-starter-data-jpa-test = { module = "org.springframework.boot:spring-boot-starter-data-jpa-test" }
 spring-boot-starter-data-redis = { module = "org.springframework.boot:spring-boot-starter-data-redis" }
 spring-boot-starter-kafka = { module = "org.springframework.boot:spring-boot-starter-kafka" }
-
 spring-boot-h2console = { module = "org.springframework.boot:spring-boot-h2console" }
+
+# cache
+redisson-spring-boot = { module = "org.redisson:redisson-spring-boot-starter", version.ref = "redisson" }
+apache-commons-pool = { module = "org.apache.commons:commons-pool2", version.ref = "apache-pool" }
 
 database-mysql = { module = "com.mysql:mysql-connector-j" }
 database-h2 = { module = "com.h2database:h2" }
@@ -72,3 +84,5 @@ easyRandom = { module = "org.jeasy:easy-random", version.ref = "easyRandom" }
 mockito = { module = "org.mockito:mockito-core", version.ref = "mockito" }
 
 google-gson = { module = "com.google.code.gson:gson" }
+
+netty-resolver-dns-native-macos = { module = "io.netty:netty-resolver-dns-native-macos", version.ref = "netty-resolver-dnsNativeMacos" }

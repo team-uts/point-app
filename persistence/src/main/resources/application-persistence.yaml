@@ -30,3 +30,15 @@ spring:
           default_storage: NORMALIZE_UTC
         jdbc:
           time_zone: UTC
+
+  data:
+    redis:
+      client-type: lettuce
+      repositories:
+        enabled: false  # spring data repository redis off (confusing with jpa repository)
+      lettuce:
+        pool:
+          enabled: true
+      redisson:
+        pool:
+          enabled: true

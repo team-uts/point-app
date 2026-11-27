@@ -1,3 +1,4 @@
+import dev.teamuts.gradle.os.OsConstants.MACOS_SILICON
 import dev.teamuts.gradle.utils.pluginId
 
 plugins {
@@ -12,6 +13,8 @@ plugins {
 
   alias(libs.plugins.spotless)
   alias(libs.plugins.teamuts.paymentConvention)
+
+  alias(libs.plugins.google.osdetector) // os checker
 }
 
 val projectLibs = libs
@@ -53,6 +56,7 @@ subprojects {
     plugin(projectLibs.plugins.kotlin.spring.pluginId())
     plugin(projectLibs.plugins.kotlin.jpa.pluginId())
     plugin(projectLibs.plugins.teamuts.paymentConvention.pluginId())
+    plugin(projectLibs.plugins.google.osdetector.pluginId())
   }
 
   java {
@@ -82,6 +86,13 @@ subprojects {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testImplementation(projectLibs.mockito)
     mockitoAgent(projectLibs.mockito) { isTransitive = false }
+
+    if (osdetector.classifier == MACOS_SILICON) {
+      runtimeOnly(projectLibs.netty.resolver.dns.native.macos) {
+        // Only for macOS silicon chip
+        artifact { classifier = MACOS_SILICON }
+      }
+    }
   }
 
   tasks.withType<Test> {

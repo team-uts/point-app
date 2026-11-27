@@ -9,4 +9,7 @@ jar.enabled = true
 
 dependencies {
   implementation(project(":domain"))
+
+  // event streaming (kafka)
+  implementation(libs.spring.boot.starter.kafka)
 }
