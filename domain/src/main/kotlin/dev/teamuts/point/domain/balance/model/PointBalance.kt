@@ -6,10 +6,10 @@ import dev.teamuts.point.domain.balance.constant.PointBalanceStatus
 import dev.teamuts.point.domain.balance.error.PointBalanceErrorCode
 import dev.teamuts.point.domain.balance.error.PointBalanceException
 import dev.teamuts.point.domain.balance.model.sub.PointBalanceAmount
-import dev.teamuts.point.domain.balance.model.sub.PointBalanceAmountDetails
 import dev.teamuts.point.domain.common.model.Point
 import dev.teamuts.shared.domain.annotation.DomainModel
 import dev.teamuts.shared.domain.constant.Currency
+import dev.teamuts.shared.domain.constant.ModelSourceType
 import dev.teamuts.shared.domain.model.BaseIdentifiableModel
 import java.math.BigDecimal
 
@@ -17,13 +17,17 @@ import java.math.BigDecimal
 class PointBalance
 private constructor(
   id: Long = 0L,
+  sourceType: ModelSourceType,
   val memberId: Long,
   val ownerType: OwnerType,
-  private var balanceAmount: PointBalanceAmount,
+  balanceAmount: PointBalanceAmount,
   totalAmount: Point,
   status: PointBalanceStatus,
   lastTransactionId: Long?,
-) : BaseIdentifiableModel<Long>(id), PointBalanceAmountDetails {
+) : BaseIdentifiableModel<Long>(id, sourceType) {
+  var balanceAmount: PointBalanceAmount = balanceAmount
+    private set
+
   var totalAmount: Point = totalAmount
     private set
 
@@ -33,13 +37,7 @@ private constructor(
   var lastTransactionId: Long? = lastTransactionId
     private set
 
-  override val cashAmount: Point
-    get() = balanceAmount.cashAmount
-
-  override val expAmount: Point
-    get() = balanceAmount.expAmount
-
-  override val currency: Currency
+  val currency: Currency
     get() = balanceAmount.currency
 
   companion object {
@@ -49,6 +47,7 @@ private constructor(
       currency: Currency,
     ): PointBalance {
       return PointBalance(
+        sourceType = ModelSourceType.LOGIC,
         memberId = memberId,
         ownerType = ownerType,
         balanceAmount = PointBalanceAmount.zero(currency),
@@ -71,6 +70,7 @@ private constructor(
     ): PointBalance {
       return PointBalance(
         id = id,
+        sourceType = ModelSourceType.DATABASE,
         memberId = memberId,
         ownerType = ownerType,
         balanceAmount =

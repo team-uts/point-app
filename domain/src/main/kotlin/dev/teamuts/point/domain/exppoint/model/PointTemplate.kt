@@ -13,6 +13,7 @@ import dev.teamuts.point.domain.exppoint.model.sub.IssuanceDetails
 import dev.teamuts.point.domain.exppoint.model.sub.IssuanceTemplate
 import dev.teamuts.shared.domain.annotation.DomainModel
 import dev.teamuts.shared.domain.constant.Currency
+import dev.teamuts.shared.domain.constant.ModelSourceType
 import dev.teamuts.shared.domain.model.BaseIdentifiableModel
 import dev.teamuts.shared.domain.model.Money
 import java.math.BigDecimal
@@ -22,6 +23,7 @@ import java.time.ZonedDateTime
 class PointTemplate
 private constructor(
   id: Long,
+  sourceType: ModelSourceType,
   templateName: String,
   active: Boolean,
   val extTemplateId: String,
@@ -29,7 +31,7 @@ private constructor(
   private val issuanceTemplate: IssuanceTemplate,
   private val expirationTemplate: ExpirationTemplate,
 ) :
-  BaseIdentifiableModel<Long>(id),
+  BaseIdentifiableModel<Long>(id, sourceType),
   IssuanceDetails by issuanceTemplate,
   ExpirationDetails by expirationTemplate {
 
@@ -59,6 +61,7 @@ private constructor(
     ): PointTemplate {
       return PointTemplate(
         id = id,
+        sourceType = ModelSourceType.DATABASE,
         templateName = templateName,
         extTemplateId = extTemplateId,
         ownerType = ownerType,

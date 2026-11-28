@@ -28,7 +28,8 @@ private const val TABLE_ABBR = "pbt"
       ),
     ],
 )
-class PointBalanceTransactionJpaEntity(
+class PointBalanceTransactionJpaEntity
+protected constructor(
   balance: PointBalanceJpaEntity,
   ownerType: OwnerType,
   transactionType: BalanceTransactionType,
@@ -120,10 +121,10 @@ class PointBalanceTransactionJpaEntity(
         ownerType = model.ownerType,
         transactionType = model.transactionType,
         operationType = model.operationType,
-        cashAmount = model.cashAmount.value,
-        expAmount = model.expAmount.value,
+        cashAmount = model.balanceAmount.cashAmount.value,
+        expAmount = model.balanceAmount.expAmount.value,
         afterBalanceAmount = model.afterBalanceAmount.value,
-        currency = model.currency,
+        currency = model.balanceAmount.currency,
         paymentType = model.paymentType,
         payTransactionId = model.payTransactionId,
       )

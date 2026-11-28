@@ -25,7 +25,8 @@ private const val TABLE_ABBR = "pt"
       ),
     ],
 )
-class PointTemplateJpaEntity(
+class PointTemplateJpaEntity
+protected constructor(
   templateName: String,
   extTemplateId: String,
   ownerType: OwnerType,

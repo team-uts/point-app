@@ -26,7 +26,8 @@ private const val TABLE_ABBR = "eprm"
       ),
     ],
 )
-class ExpPointRecordMappingJpaEntity(
+class ExpPointRecordMappingJpaEntity
+protected constructor(
   pointTransaction: PointBalanceTransactionJpaEntity,
   expPointRecord: ExpPointRecordJpaEntity,
   amount: BigDecimal,

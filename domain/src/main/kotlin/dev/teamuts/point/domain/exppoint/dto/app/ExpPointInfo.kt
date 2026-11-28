@@ -28,10 +28,10 @@ class ExpPointInfo {
           pointTransactionId = pointTransaction.id,
           operationType = pointTransaction.operationType,
           transactionType = pointTransaction.transactionType,
-          cashAmount = pointTransaction.cashAmount.value,
-          expAmount = pointTransaction.expAmount.value,
+          cashAmount = pointTransaction.balanceAmount.cashAmount.value,
+          expAmount = pointTransaction.balanceAmount.expAmount.value,
           afterBalanceAmount = pointTransaction.afterBalanceAmount.value,
-          currency = pointTransaction.currency,
+          currency = pointTransaction.balanceAmount.currency,
         )
       }
     }

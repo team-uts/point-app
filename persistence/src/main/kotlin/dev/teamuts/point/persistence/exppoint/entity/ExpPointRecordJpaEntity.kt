@@ -30,7 +30,8 @@ private const val TABLE_ABBR = "epr"
       ),
     ],
 )
-class ExpPointRecordJpaEntity(
+class ExpPointRecordJpaEntity
+protected constructor(
   balance: PointBalanceJpaEntity,
   ownerType: OwnerType,
   pointTransaction: PointBalanceTransactionJpaEntity,

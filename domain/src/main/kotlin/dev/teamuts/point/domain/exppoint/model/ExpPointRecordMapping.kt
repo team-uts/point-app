@@ -2,6 +2,7 @@ package dev.teamuts.point.domain.exppoint.model
 
 import dev.teamuts.shared.domain.annotation.DomainModel
 import dev.teamuts.shared.domain.constant.Currency
+import dev.teamuts.shared.domain.constant.ModelSourceType
 import dev.teamuts.shared.domain.model.BaseIdentifiableModel
 import dev.teamuts.shared.domain.model.Money
 import java.math.BigDecimal
@@ -10,11 +11,12 @@ import java.math.BigDecimal
 class ExpPointRecordMapping
 private constructor(
   id: Long,
+  sourceType: ModelSourceType,
   pointTransactionId: Long,
   expPointRecordId: Long,
   amount: BigDecimal,
   currency: Currency,
-) : BaseIdentifiableModel<Long>(id) {
+) : BaseIdentifiableModel<Long>(id, sourceType) {
   val pointTransactionId: Long = pointTransactionId
 
   val expPointRecordId: Long = expPointRecordId
@@ -31,6 +33,7 @@ private constructor(
     ): ExpPointRecordMapping {
       return ExpPointRecordMapping(
         id = id,
+        sourceType = ModelSourceType.DATABASE,
         pointTransactionId = pointTransactionId,
         expPointRecordId = expPointRecordId,
         amount = amount,

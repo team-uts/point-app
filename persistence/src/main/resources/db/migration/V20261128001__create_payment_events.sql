@@ -12,7 +12,6 @@ CREATE TABLE IF NOT EXISTS `payment_events`
     member_id               BIGINT UNSIGNED     NOT NULL COMMENT 'member ID',
     order_id                BIGINT UNSIGNED     NOT NULL COMMENT 'order ID',
     ext_order_no            VARCHAR(64)         NOT NULL COMMENT 'external order number',
-    payment_type            VARCHAR(32)         NOT NULL COMMENT 'payment type',
     service_type            VARCHAR(32)         NOT NULL COMMENT 'app service type',
     payment_type            VARCHAR(32)         NOT NULL COMMENT 'payment type',
     payment_status          VARCHAR(32)         NOT NULL COMMENT 'payment status',
@@ -22,7 +21,7 @@ CREATE TABLE IF NOT EXISTS `payment_events`
     payment_method_type     VARCHAR(32)         NOT NULL COMMENT 'payment method (CARD)',
     pg_provider             VARCHAR(32)         NOT NULL COMMENT 'PG provider',
     created_at              DATETIME(6)         NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
-    created_by              VARCHAR(30)         NOT NULL COMMENT 'creator'
+    updated_at              DATETIME(6)         NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE UNIQUE INDEX uk_pe_producereventid ON payment_events (producer_event_id);

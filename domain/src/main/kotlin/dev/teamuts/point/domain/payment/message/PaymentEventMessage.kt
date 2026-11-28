@@ -1,11 +1,13 @@
 package dev.teamuts.point.domain.payment.message
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 import dev.teamuts.point.domain.payment.model.constant.PaymentEventType
 import dev.teamuts.point.domain.payment.model.constant.PaymentStatus
 import dev.teamuts.shared.domain.constant.Currency
 import dev.teamuts.shared.event.BaseEventMessage
 import java.math.BigDecimal
 
+@JsonIgnoreProperties("payMethodId")
 class PaymentEventMessage(
   identifier: Long,
   val paymentId: Long,

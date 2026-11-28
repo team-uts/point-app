@@ -7,10 +7,10 @@ import java.math.BigDecimal
 /** Immutable class representing the amount of points. */
 class PointBalanceAmount
 private constructor(
-  override val cashAmount: Point,
-  override val expAmount: Point,
-) : PointBalanceAmountDetails {
-  override val currency: Currency = cashAmount.currency
+  val cashAmount: Point,
+  val expAmount: Point,
+) {
+  val currency: Currency = cashAmount.currency
 
   companion object {
     fun zero(currency: Currency): PointBalanceAmount {

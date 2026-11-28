@@ -23,7 +23,8 @@ private const val TABLE_ABBR = "pb"
       ),
     ],
 )
-class PointBalanceJpaEntity(
+class PointBalanceJpaEntity
+protected constructor(
   memberId: Long,
   ownerType: OwnerType,
   cashAmount: BigDecimal,
@@ -102,8 +103,8 @@ class PointBalanceJpaEntity(
       return PointBalanceJpaEntity(
         memberId = model.memberId,
         ownerType = model.ownerType,
-        cashAmount = model.cashAmount.value,
-        expAmount = model.expAmount.value,
+        cashAmount = model.balanceAmount.cashAmount.value,
+        expAmount = model.balanceAmount.expAmount.value,
         totalAmount = model.totalAmount.value,
         currency = model.currency,
         status = model.status,
@@ -113,8 +114,8 @@ class PointBalanceJpaEntity(
   }
 
   fun updateBalanceAmountAndTransactionId(model: PointBalance) {
-    this.cashAmount = model.cashAmount.value
-    this.expAmount = model.expAmount.value
+    this.cashAmount = model.balanceAmount.cashAmount.value
+    this.expAmount = model.balanceAmount.expAmount.value
     this.totalAmount = model.totalAmount.value
     this.lastTransactionId = model.lastTransactionId
   }

@@ -6,9 +6,9 @@ import java.time.LocalDateTime
 
 class MsgQueueMetadata(
   val topic: String,
-  val kafkaPartition: Int,
-  val kafkaOffset: Long,
-  val eventRecordAt: LocalDateTime,
+  val kafkaPartition: Int?,
+  val kafkaOffset: Long?,
+  val eventRecordAt: LocalDateTime?,
 ) {
   companion object {
     fun fromKafka(topic: String, partition: Int, offset: Long, timestamp: Long): MsgQueueMetadata {

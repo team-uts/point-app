@@ -6,6 +6,7 @@ import dev.teamuts.point.domain.common.model.Point
 import dev.teamuts.point.domain.exppoint.constant.ExpPointRecordStatus
 import dev.teamuts.shared.domain.annotation.DomainModel
 import dev.teamuts.shared.domain.constant.Currency
+import dev.teamuts.shared.domain.constant.ModelSourceType
 import dev.teamuts.shared.domain.model.BaseIdentifiableModel
 import dev.teamuts.shared.utils.AppTimeUtils
 import java.math.BigDecimal
@@ -15,6 +16,7 @@ import java.time.ZonedDateTime
 class ExpPointRecord
 private constructor(
   id: Long = 0L,
+  sourceType: ModelSourceType,
   val balanceId: Long,
   val ownerType: OwnerType,
   val pointTransactionId: Long,
@@ -24,7 +26,7 @@ private constructor(
   val expiresAt: ZonedDateTime,
   expiredAt: ZonedDateTime?,
   status: ExpPointRecordStatus,
-) : BaseIdentifiableModel<Long>(id) {
+) : BaseIdentifiableModel<Long>(id, sourceType) {
   var expiredAt: ZonedDateTime? = expiredAt
     private set
 
@@ -39,12 +41,13 @@ private constructor(
       pointTemplate: PointTemplate,
     ): ExpPointRecord {
       return ExpPointRecord(
+        sourceType = ModelSourceType.LOGIC,
         balanceId = pointTransaction.balanceId,
         ownerType = pointTransaction.ownerType,
         pointTransactionId = pointTransaction.id,
         pointTemplateId = pointTemplate.id,
-        totalAmount = pointTransaction.expAmount,
-        remainingAmount = pointTransaction.expAmount,
+        totalAmount = pointTransaction.balanceAmount.expAmount,
+        remainingAmount = pointTransaction.balanceAmount.expAmount,
         expiresAt = pointTemplate.calculateExpirationDate(baseDateTime = AppTimeUtils.getNowTime()),
         expiredAt = null,
         status = ExpPointRecordStatus.ACTIVE,
@@ -66,6 +69,7 @@ private constructor(
     ): ExpPointRecord {
       return ExpPointRecord(
         id = id,
+        sourceType = ModelSourceType.DATABASE,
         balanceId = balanceId,
         ownerType = ownerType,
         pointTransactionId = pointTransactionId,
