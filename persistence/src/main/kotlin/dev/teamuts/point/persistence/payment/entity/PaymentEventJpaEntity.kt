@@ -1,9 +1,9 @@
 package dev.teamuts.point.persistence.payment.entity
 
+import dev.teamuts.point.domain.payment.constant.PaymentEventStatus
+import dev.teamuts.point.domain.payment.constant.PaymentEventType
+import dev.teamuts.point.domain.payment.constant.PaymentStatus
 import dev.teamuts.point.domain.payment.model.PaymentEvent
-import dev.teamuts.point.domain.payment.model.constant.PaymentEventStatus
-import dev.teamuts.point.domain.payment.model.constant.PaymentEventType
-import dev.teamuts.point.domain.payment.model.constant.PaymentStatus
 import dev.teamuts.point.persistence.common.entity.BaseTimeEntity
 import dev.teamuts.shared.data.constant.DatabaseNaming.PREFIX_UNIQUE
 import dev.teamuts.shared.domain.constant.Currency
@@ -204,8 +204,8 @@ protected constructor(
         serviceType = model.serviceType,
         paymentType = model.paymentType,
         paymentStatus = model.paymentStatus,
-        payAmount = model.payAmount,
-        pointAmount = model.pointAmount,
+        payAmount = model.payAmount.amount,
+        pointAmount = model.pointAmount.amount,
         currency = model.currency,
         payMethodType = model.payMethodType,
         pgProvider = model.pgProvider,

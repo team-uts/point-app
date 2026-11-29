@@ -1,0 +1,30 @@
+package dev.teamuts.point.domain.task.service
+
+import dev.teamuts.point.domain.payment.model.PaymentEvent
+import dev.teamuts.point.domain.task.constant.TaskType
+import dev.teamuts.point.domain.task.model.ProcessingTask
+import dev.teamuts.point.domain.task.port.persistence.ProcessingTaskReaderPort
+import dev.teamuts.point.domain.task.port.persistence.ProcessingTaskStorePort
+import dev.teamuts.shared.data.annotation.AppTransactional
+import org.springframework.stereotype.Service
+
+@Service
+class ProcessingTaskService(
+  private val processingTaskStorePort: ProcessingTaskStorePort,
+  private val processingTaskReaderPort: ProcessingTaskReaderPort,
+) {
+  fun getProcessingTask(paymentEvent: PaymentEvent): ProcessingTask {
+    return processingTaskReaderPort.retrieveByPaymentEventId(paymentEvent.id)
+  }
+
+  fun getProcessingTaskOrNull(paymentEvent: PaymentEvent): ProcessingTask? {
+    return processingTaskReaderPort.retrieveOrNullByPaymentEventId(paymentEvent.id)
+  }
+
+  @AppTransactional
+  fun createInitProcessingTask(paymentEvent: PaymentEvent, type: TaskType): ProcessingTask {
+    val initProcessingTask = ProcessingTask.init(paymentEvent = paymentEvent, type = type)
+
+    return processingTaskStorePort.store(initProcessingTask)
+  }
+}

@@ -4,7 +4,8 @@ import dev.teamuts.shared.utils.AppTimeUtils
 import java.time.Instant
 import java.time.LocalDateTime
 
-class MsgQueueMetadata(
+class MsgQueueMetadata
+private constructor(
   val topic: String,
   val kafkaPartition: Int?,
   val kafkaOffset: Long?,
@@ -19,6 +20,20 @@ class MsgQueueMetadata(
         // convert into UTC time.
         eventRecordAt =
           LocalDateTime.ofInstant(Instant.ofEpochMilli(timestamp), AppTimeUtils.GLOBAL_ZONE_OFFSET),
+      )
+    }
+
+    fun fromDatabase(
+      topic: String,
+      partition: Int?,
+      offset: Long?,
+      timestamp: LocalDateTime?,
+    ): MsgQueueMetadata {
+      return MsgQueueMetadata(
+        topic = topic,
+        kafkaPartition = partition,
+        kafkaOffset = offset,
+        eventRecordAt = timestamp,
       )
     }
   }

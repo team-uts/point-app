@@ -1,6 +1,6 @@
-package dev.teamuts.point.domain.payment.model.constant
+package dev.teamuts.point.domain.payment.constant
 
-import javax.naming.OperationNotSupportedException
+import dev.teamuts.point.domain.payment.error.InvalidEventException
 
 enum class PaymentStatus(
   private val eventType: PaymentEventType? = null,
@@ -12,10 +12,16 @@ enum class PaymentStatus(
   CANCELED,
   REFUNDED(eventType = PaymentEventType.PAYMENT_REFUNDED);
 
-  // TODO: exception > not retryable exception
+  companion object {
+    fun fromRaw(str: String): PaymentStatus {
+      return entries.find { it.name == str }
+        ?: throw InvalidEventException("Invalid PaymentStatus: $str")
+    }
+  }
+
   fun getEventType(): PaymentEventType {
     return eventType
-      ?: throw OperationNotSupportedException(
+      ?: throw InvalidEventException(
         "PaymentStatus $this does not have an associated PaymentEventType",
       )
   }

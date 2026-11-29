@@ -7,7 +7,6 @@ import dev.teamuts.point.domain.payment.port.PaymentEventReaderPort
 import dev.teamuts.point.domain.payment.port.PaymentEventStorePort
 import dev.teamuts.shared.data.annotation.AppTransactional
 import org.springframework.stereotype.Service
-import org.springframework.transaction.annotation.Propagation
 
 @Service
 class PaymentEventService(
@@ -15,17 +14,29 @@ class PaymentEventService(
   private val paymentEventStorePort: PaymentEventStorePort,
 ) {
   /** process in a new transaction to create new one regardless of the outer operations. */
-  @AppTransactional(propagation = Propagation.REQUIRES_NEW)
-  fun getPaymentEventOrCreateInit(
+  fun getPaymentEventOrNull(
     message: PaymentEventMessage,
     qMetadata: MsgQueueMetadata,
-  ): PaymentEvent {
+  ): PaymentEvent? {
     // find by producerEventId (identifier)
     return paymentEventReaderPort.retrieveOrNullByProducerEventId(
       producerEventId = message.identifier,
     )
-      ?: paymentEventStorePort.store(
-        event = PaymentEvent.init(message = message, qMetadata = qMetadata),
-      )
   }
+
+  @AppTransactional
+  fun createInitPaymentEvent(
+    message: PaymentEventMessage,
+    qMetadata: MsgQueueMetadata,
+  ): PaymentEvent {
+    return paymentEventStorePort.store(
+      event = PaymentEvent.init(message = message, qMetadata = qMetadata),
+    )
+  }
+
+  fun getPaymentEvent(id: Long): PaymentEvent {
+    return paymentEventReaderPort.retrieveById(id)
+  }
+
+  @AppTransactional fun skipPaymentEvent(paymentEvent: PaymentEvent) {}
 }

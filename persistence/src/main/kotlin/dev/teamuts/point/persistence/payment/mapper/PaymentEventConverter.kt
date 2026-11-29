@@ -16,11 +16,11 @@ class PaymentEventConverter {
       id = entity.id,
       producerEventId = entity.producerEventId,
       msgQueueMetadata =
-        MsgQueueMetadata(
+        MsgQueueMetadata.fromDatabase(
           topic = entity.topic,
-          kafkaPartition = entity.kafkaPartition,
-          kafkaOffset = entity.kafkaOffset,
-          eventRecordAt = entity.eventRecordAt,
+          partition = entity.kafkaPartition,
+          offset = entity.kafkaOffset,
+          timestamp = entity.eventRecordAt,
         ),
       status = entity.status,
       type = entity.type,

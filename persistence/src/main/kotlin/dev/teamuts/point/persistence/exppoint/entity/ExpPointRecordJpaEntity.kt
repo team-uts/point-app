@@ -11,6 +11,8 @@ import dev.teamuts.shared.domain.constant.Currency
 import jakarta.persistence.*
 import java.math.BigDecimal
 import java.time.ZonedDateTime
+import org.hibernate.annotations.JdbcTypeCode
+import org.hibernate.type.SqlTypes
 
 private const val TABLE_ABBR = "epr"
 
@@ -103,6 +105,7 @@ protected constructor(
     protected set
 
   @Enumerated(EnumType.STRING)
+  @JdbcTypeCode(SqlTypes.CHAR)
   @Column(
     name = "currency",
     nullable = false,

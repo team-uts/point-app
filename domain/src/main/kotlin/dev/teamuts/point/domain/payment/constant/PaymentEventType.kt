@@ -1,4 +1,4 @@
-package dev.teamuts.point.domain.payment.model.constant
+package dev.teamuts.point.domain.payment.constant
 
 enum class PaymentEventType {
   PAYMENT_COMPLETED,

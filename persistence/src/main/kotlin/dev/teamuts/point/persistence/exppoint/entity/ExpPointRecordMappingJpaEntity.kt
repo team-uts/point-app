@@ -7,6 +7,8 @@ import dev.teamuts.shared.data.constant.DatabaseNaming.PREFIX_INDEX
 import dev.teamuts.shared.domain.constant.Currency
 import jakarta.persistence.*
 import java.math.BigDecimal
+import org.hibernate.annotations.JdbcTypeCode
+import org.hibernate.type.SqlTypes
 
 private const val TABLE_ABBR = "eprm"
 
@@ -68,10 +70,11 @@ protected constructor(
     protected set
 
   @Enumerated(EnumType.STRING)
+  @JdbcTypeCode(SqlTypes.CHAR)
   @Column(
     name = "currency",
     nullable = false,
-    columnDefinition = "CHAR(3)",
+    length = 3,
     comment = "currency type",
   )
   var currency: Currency = currency
@@ -86,8 +89,8 @@ protected constructor(
       return ExpPointRecordMappingJpaEntity(
         pointTransaction = pointTransaction,
         expPointRecord = expPointRecord,
-        amount = model.getAmount(),
-        currency = model.getCurrency(),
+        amount = model.amount.amount,
+        currency = model.amount.currency,
       )
     }
   }
