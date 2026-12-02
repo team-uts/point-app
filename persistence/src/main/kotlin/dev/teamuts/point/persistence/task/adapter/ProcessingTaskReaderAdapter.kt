@@ -2,10 +2,10 @@ package dev.teamuts.point.persistence.task.adapter
 
 import dev.teamuts.point.domain.task.model.ProcessingTask
 import dev.teamuts.point.domain.task.port.persistence.ProcessingTaskReaderPort
-import dev.teamuts.point.persistence.common.annotation.PersistenceAdapter
 import dev.teamuts.point.persistence.task.mapper.ProcessingTaskConverter
 import dev.teamuts.point.persistence.task.repository.ProcessingTaskRepository
 import dev.teamuts.shared.data.PersistenceException
+import dev.teamuts.shared.domain.annotation.PersistenceAdapter
 
 @PersistenceAdapter
 class ProcessingTaskReaderAdapter(

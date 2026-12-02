@@ -2,10 +2,10 @@ package dev.teamuts.point.persistence.payment.adapter
 
 import dev.teamuts.point.domain.payment.model.PaymentEvent
 import dev.teamuts.point.domain.payment.port.PaymentEventStorePort
-import dev.teamuts.point.persistence.common.annotation.PersistenceAdapter
 import dev.teamuts.point.persistence.payment.mapper.PaymentEventConverter
 import dev.teamuts.point.persistence.payment.repository.PaymentEventRepository
 import dev.teamuts.shared.data.annotation.AppTransactional
+import dev.teamuts.shared.domain.annotation.PersistenceAdapter
 
 @PersistenceAdapter
 @AppTransactional

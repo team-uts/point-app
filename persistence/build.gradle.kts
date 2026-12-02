@@ -1,12 +1,9 @@
 import dev.teamuts.gradle.flyway.FlywayManager
 import org.springframework.boot.gradle.tasks.bundling.BootJar
 
-val jar: Jar by tasks
-val bootJar: BootJar by tasks
+tasks.getByName<Jar>("jar").enabled = true
 
-bootJar.enabled = false
-
-jar.enabled = true
+tasks.getByName<BootJar>("bootJar").enabled = false
 
 plugins {
   alias(libs.plugins.kotlin.jpa)

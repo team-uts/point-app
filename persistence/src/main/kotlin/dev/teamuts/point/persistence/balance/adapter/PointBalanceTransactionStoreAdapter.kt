@@ -6,9 +6,9 @@ import dev.teamuts.point.domain.balance.port.PointBalanceTransactionStorePort
 import dev.teamuts.point.persistence.balance.mapper.PointBalanceTransactionConverter
 import dev.teamuts.point.persistence.balance.repository.PointBalanceRepository
 import dev.teamuts.point.persistence.balance.repository.PointBalanceTransactionRepository
-import dev.teamuts.point.persistence.common.annotation.PersistenceAdapter
 import dev.teamuts.shared.data.PersistenceException
 import dev.teamuts.shared.data.annotation.AppTransactional
+import dev.teamuts.shared.domain.annotation.PersistenceAdapter
 import org.springframework.data.repository.findByIdOrNull
 
 @PersistenceAdapter

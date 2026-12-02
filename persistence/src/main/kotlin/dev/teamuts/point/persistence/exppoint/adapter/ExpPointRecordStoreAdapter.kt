@@ -6,10 +6,10 @@ import dev.teamuts.point.domain.exppoint.model.ExpPointRecord
 import dev.teamuts.point.domain.exppoint.port.ExpPointRecordStorePort
 import dev.teamuts.point.persistence.balance.repository.PointBalanceRepository
 import dev.teamuts.point.persistence.balance.repository.PointBalanceTransactionRepository
-import dev.teamuts.point.persistence.common.annotation.PersistenceAdapter
 import dev.teamuts.point.persistence.exppoint.mapper.ExpPointRecordConverter
 import dev.teamuts.point.persistence.exppoint.repository.ExpPointRecordRepository
 import dev.teamuts.shared.data.PersistenceException
+import dev.teamuts.shared.domain.annotation.PersistenceAdapter
 import org.springframework.data.repository.findByIdOrNull
 
 @PersistenceAdapter

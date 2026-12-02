@@ -5,8 +5,8 @@ import dev.teamuts.point.domain.balance.model.PointBalance
 import dev.teamuts.point.domain.balance.port.PointBalanceReaderPort
 import dev.teamuts.point.persistence.balance.mapper.PointBalanceConverter
 import dev.teamuts.point.persistence.balance.repository.PointBalanceRepository
-import dev.teamuts.point.persistence.common.annotation.PersistenceAdapter
 import dev.teamuts.shared.data.PersistenceException
+import dev.teamuts.shared.domain.annotation.PersistenceAdapter
 import dev.teamuts.shared.domain.constant.Currency
 
 @PersistenceAdapter
