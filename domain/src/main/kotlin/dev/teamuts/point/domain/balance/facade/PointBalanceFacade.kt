@@ -17,7 +17,7 @@ class PointBalanceFacade(private val pointBalanceService: PointBalanceService) {
   ): PointBalance {
     // 1. Try to find the point balance or create a new one in a separate transaction.
     val pointBalance =
-      pointBalanceService.getOrCreateNewActiveBalanceIndependently(
+      pointBalanceService.getOrCreateNewActiveBalanceSeparately(
         memberId = memberId,
         ownerType = ownerType,
         currency = currency,

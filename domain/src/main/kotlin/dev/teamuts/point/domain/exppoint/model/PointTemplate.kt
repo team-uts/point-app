@@ -1,12 +1,10 @@
 package dev.teamuts.point.domain.exppoint.model
 
 import dev.teamuts.point.domain.balance.constant.OwnerType
-import dev.teamuts.point.domain.common.model.Point
 import dev.teamuts.point.domain.exppoint.constant.PointExpirationType
 import dev.teamuts.point.domain.exppoint.constant.PointIssuanceAmountType
 import dev.teamuts.point.domain.exppoint.error.ExpPointErrorCode
 import dev.teamuts.point.domain.exppoint.error.ExpPointException
-import dev.teamuts.point.domain.exppoint.error.ExpPointIssuanceException
 import dev.teamuts.point.domain.exppoint.model.sub.ExpirationDetails
 import dev.teamuts.point.domain.exppoint.model.sub.ExpirationTemplate
 import dev.teamuts.point.domain.exppoint.model.sub.IssuanceDetails
@@ -16,6 +14,7 @@ import dev.teamuts.shared.domain.constant.Currency
 import dev.teamuts.shared.domain.constant.ModelSourceType
 import dev.teamuts.shared.domain.model.BaseIdentifiableModel
 import dev.teamuts.shared.domain.model.Money
+import dev.teamuts.shared.domain.model.Point
 import java.math.BigDecimal
 import java.time.ZonedDateTime
 
@@ -86,19 +85,10 @@ private constructor(
     }
   }
 
-  fun calculateIssuancePoint(baseAmount: Money): Point {
+  fun calculateIssuancePoint(baseAmount: Money, dateTime: ZonedDateTime): Point {
     checkValidStatus()
 
-    return try {
-      issuanceTemplate.calculatePoint(baseAmount)
-    } catch (_: ExpPointIssuanceException) {
-      throw ExpPointException.of(
-        errorCode = ExpPointErrorCode.POINT_ISSUANCE_FAILED,
-        templateName,
-        ownerType,
-        baseAmount,
-      )
-    }
+    return issuanceTemplate.calculatePointAt(baseAmount, dateTime)
   }
 
   fun calculateExpirationDate(baseDateTime: ZonedDateTime): ZonedDateTime {

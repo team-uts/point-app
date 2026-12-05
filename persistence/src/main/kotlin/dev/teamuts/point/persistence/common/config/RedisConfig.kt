@@ -68,7 +68,7 @@ class RedisConfig(
 
     val clientConfig =
       LettucePoolingClientConfiguration.builder()
-        .clientName("payment-redis-pool")
+        .clientName("point-redis-pool")
         .commandTimeout(requireNotNull(redisProps.timeout))
         .clientOptions(
           ClientOptions.builder()

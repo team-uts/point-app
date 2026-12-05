@@ -13,4 +13,8 @@ class PointTemplateService(private val pointTemplateReaderPort: PointTemplateRea
       ownerType = ownerType,
     )
   }
+
+  fun getPointTemplate(id: Long): PointTemplate {
+    return pointTemplateReaderPort.retrieveById(id)
+  }
 }

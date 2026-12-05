@@ -10,6 +10,7 @@ import dev.teamuts.shared.domain.constant.ModelSourceType
 import dev.teamuts.shared.domain.model.BaseIdentifiableModel
 import dev.teamuts.shared.domain.model.Money
 import java.math.BigDecimal
+import java.time.ZonedDateTime
 
 @DomainModel
 class PaymentEvent
@@ -18,22 +19,26 @@ private constructor(
   sourceType: ModelSourceType,
   val producerEventId: Long,
   val msgQueueMetadata: MsgQueueMetadata,
-  val status: PaymentEventStatus,
   val type: PaymentEventType,
-  val paymentId: Long,
-  val memberId: Long,
-  val orderId: Long,
-  val refundId: Long?,
-  val extOrderNum: String,
-  val serviceType: String,
-  val paymentType: String,
-  val paymentStatus: PaymentStatus,
-  val payAmount: Money,
-  val pointAmount: Money,
-  val payMethodType: String,
-  val pgProvider: String,
-) : BaseIdentifiableModel<Long>(id, sourceType) {
+  status: PaymentEventStatus,
+  override val paymentId: Long,
+  override val memberId: Long,
+  override val orderId: Long,
+  override val refundId: Long?,
+  override val extOrderNum: String,
+  override val serviceType: String,
+  override val paymentType: String,
+  override val paymentStatus: PaymentStatus,
+  override val payAmount: Money,
+  override val pointAmount: Money,
+  override val payMethodType: String,
+  override val pgProvider: String,
+  override val pgCompletedAt: ZonedDateTime?,
+) : BaseIdentifiableModel<Long>(id, sourceType), PaymentDetails {
   val currency: Currency = payAmount.currency
+
+  var status: PaymentEventStatus = status
+    private set
 
   companion object {
     fun init(message: PaymentEventMessage, qMetadata: MsgQueueMetadata): PaymentEvent {
@@ -55,6 +60,7 @@ private constructor(
         pointAmount = Money.of(message.pointAmount, message.currency),
         payMethodType = message.payMethodType,
         pgProvider = message.pgProvider,
+        pgCompletedAt = message.pgCompletedAt,
       )
     }
 
@@ -76,6 +82,7 @@ private constructor(
       currency: Currency,
       payMethodType: String,
       pgProvider: String,
+      pgCompletedAt: ZonedDateTime?,
     ): PaymentEvent {
       return PaymentEvent(
         id = id,
@@ -96,6 +103,7 @@ private constructor(
         pointAmount = Money.of(pointAmount, currency),
         payMethodType = payMethodType,
         pgProvider = pgProvider,
+        pgCompletedAt = pgCompletedAt,
       )
     }
   }
@@ -110,5 +118,46 @@ private constructor(
 
   fun hasRefundReference(): Boolean {
     return refundId != null && refundId > 0L
+  }
+
+  fun isEligibleForMembershipPointEarn(): Boolean {
+    return type == PaymentEventType.PAYMENT_COMPLETED &&
+      paymentStatus == PaymentStatus.COMPLETED &&
+      hasPayAmount() &&
+      !hasRefundReference()
+  }
+
+  fun skipped() {
+    checkPersisted()
+    this.status = PaymentEventStatus.SKIPPED
+  }
+
+  fun failed() {
+    checkPersisted()
+    this.status = PaymentEventStatus.FAILED
+  }
+
+  fun copy(): PaymentEvent {
+    return PaymentEvent(
+      id = this.id,
+      sourceType = this.sourceType,
+      producerEventId = this.producerEventId,
+      msgQueueMetadata = this.msgQueueMetadata,
+      type = this.type,
+      status = this.status,
+      paymentId = this.paymentId,
+      memberId = this.memberId,
+      orderId = this.orderId,
+      refundId = this.refundId,
+      extOrderNum = this.extOrderNum,
+      serviceType = this.serviceType,
+      paymentType = this.paymentType,
+      paymentStatus = this.paymentStatus,
+      payAmount = this.payAmount,
+      pointAmount = this.pointAmount,
+      payMethodType = this.payMethodType,
+      pgProvider = this.pgProvider,
+      pgCompletedAt = this.pgCompletedAt,
+    )
   }
 }

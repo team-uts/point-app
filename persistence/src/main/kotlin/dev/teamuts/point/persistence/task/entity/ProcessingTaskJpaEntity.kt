@@ -4,6 +4,7 @@ import dev.teamuts.point.domain.task.constant.ProcessingTaskStatus
 import dev.teamuts.point.domain.task.constant.TaskType
 import dev.teamuts.point.domain.task.model.ProcessingTask
 import dev.teamuts.point.persistence.common.entity.BaseAuditableEntity
+import dev.teamuts.point.persistence.payment.entity.PaymentEventJpaEntity
 import dev.teamuts.shared.data.constant.DatabaseNaming.PREFIX_UNIQUE
 import jakarta.persistence.*
 import java.time.LocalDateTime
@@ -16,11 +17,11 @@ private const val TABLE_ABBR = "pe"
 @Table(
   catalog = "point",
   name = "processing_tasks",
-  indexes =
+  uniqueConstraints =
     [
-      Index(
-        name = "${PREFIX_UNIQUE}_${TABLE_ABBR}_paymenteventid",
-        columnList = "payment_event_id",
+      UniqueConstraint(
+        name = "${PREFIX_UNIQUE}_${TABLE_ABBR}_paymenteventid_tasktype",
+        columnNames = ["payment_event_id", "task_type"],
       ),
     ],
 )
@@ -29,7 +30,7 @@ protected constructor(
   status: ProcessingTaskStatus,
   type: TaskType,
   startedAt: LocalDateTime?,
-  paymentEventId: Long,
+  paymentEvent: PaymentEventJpaEntity,
 ) : BaseAuditableEntity() {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -58,20 +59,26 @@ protected constructor(
   var startedAt: LocalDateTime? = startedAt
     protected set
 
-  @Column(name = "payment_event_id", nullable = false, comment = "payment event ID")
-  var paymentEventId: Long = paymentEventId
+  @ManyToOne(fetch = FetchType.LAZY, optional = false)
+  @JoinColumn(name = "payment_event_id", nullable = false, comment = "payment event ID")
+  var paymentEvent: PaymentEventJpaEntity = paymentEvent
     protected set
 
   companion object {
     fun newEntity(
       model: ProcessingTask,
+      paymentEvent: PaymentEventJpaEntity,
     ): ProcessingTaskJpaEntity {
       return ProcessingTaskJpaEntity(
         status = model.status,
         type = model.type,
         startedAt = model.startedAt,
-        paymentEventId = model.getPaymentEventId(),
+        paymentEvent = paymentEvent,
       )
     }
+  }
+
+  fun updateStatus(status: ProcessingTaskStatus) {
+    this.status = status
   }
 }

@@ -32,7 +32,7 @@ class PointBalanceService(
    * Therefore, it should check first if the balance exists or not before locking.
    */
   @AppTransactional(propagation = Propagation.REQUIRES_NEW)
-  fun getOrCreateNewActiveBalanceIndependently(
+  fun getOrCreateNewActiveBalanceSeparately(
     memberId: Long,
     ownerType: OwnerType,
     currency: Currency,

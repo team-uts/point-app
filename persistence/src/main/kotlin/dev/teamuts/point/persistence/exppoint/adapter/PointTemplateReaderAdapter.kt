@@ -31,4 +31,15 @@ class PointTemplateReaderAdapter(
         "PointTemplate not found for extTemplateId: $extTemplateId, ownerType: $ownerType",
       )
   }
+
+  override fun retrieveById(id: Long): PointTemplate {
+    return pointTemplateRepository
+      .findById(id)
+      .orElseThrow {
+        PersistenceException.notFound(PointTemplate::class.java, id)
+      }
+      .let { entity ->
+        pointTemplateConverter.convertToDomainModel(entity)
+      }
+  }
 }

@@ -26,6 +26,6 @@ class PaymentEventProcessor(
       paymentEventService.createInitPaymentEvent(message = message, qMetadata = qMetadata)
 
     // 3. publish through application event to process the relevant point tasks
-    appEventPublisher.publishEvent(initPaymentEvent.id)
+    appEventPublisher.publishEvent(initPaymentEvent)
   }
 }

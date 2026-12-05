@@ -2,7 +2,7 @@ CREATE TABLE IF NOT EXISTS `point_balances`
 (
     id                      BIGINT UNSIGNED     NOT NULL AUTO_INCREMENT    PRIMARY  KEY,
     member_id               BIGINT UNSIGNED     NOT NULL COMMENT 'owner member ID',
-    owner_type              VARCHAR(32)         NOT NULL COMMENT 'owner type (CUSTOMER, MERCHANT)',
+    owner_type              VARCHAR(32)         NOT NULL COMMENT 'owner type (USER, TAXI, DRIVER, ...)',
     cash_amount             DECIMAL(15, 2)      NOT NULL COMMENT 'cashable point amount',
     exp_amount              DECIMAL(15, 2)      NOT NULL COMMENT 'expirable point amount',
     total_amount            DECIMAL(15, 2)      NOT NULL COMMENT 'total point amount',

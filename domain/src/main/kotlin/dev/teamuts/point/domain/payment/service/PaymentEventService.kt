@@ -5,6 +5,7 @@ import dev.teamuts.point.domain.payment.model.MsgQueueMetadata
 import dev.teamuts.point.domain.payment.model.PaymentEvent
 import dev.teamuts.point.domain.payment.port.PaymentEventReaderPort
 import dev.teamuts.point.domain.payment.port.PaymentEventStorePort
+import dev.teamuts.point.domain.payment.port.PaymentEventUpdatePort
 import dev.teamuts.shared.data.annotation.AppTransactional
 import org.springframework.stereotype.Service
 
@@ -12,6 +13,7 @@ import org.springframework.stereotype.Service
 class PaymentEventService(
   private val paymentEventReaderPort: PaymentEventReaderPort,
   private val paymentEventStorePort: PaymentEventStorePort,
+  private val paymentEventUpdatePort: PaymentEventUpdatePort,
 ) {
   /** process in a new transaction to create new one regardless of the outer operations. */
   fun getPaymentEventOrNull(
@@ -38,5 +40,15 @@ class PaymentEventService(
     return paymentEventReaderPort.retrieveById(id)
   }
 
-  @AppTransactional fun skipPaymentEvent(paymentEvent: PaymentEvent) {}
+  @AppTransactional
+  fun skipPaymentEvent(paymentEvent: PaymentEvent) {
+    paymentEvent.skipped()
+    paymentEventUpdatePort.updateStatus(paymentEvent)
+  }
+
+  @AppTransactional
+  fun failPaymentEvent(paymentEvent: PaymentEvent) {
+    paymentEvent.failed()
+    paymentEventUpdatePort.updateStatus(paymentEvent)
+  }
 }

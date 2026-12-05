@@ -5,4 +5,6 @@ import dev.teamuts.point.domain.exppoint.model.PointTemplate
 
 interface PointTemplateReaderPort {
   fun retrieveByUnique(extTemplateId: String, ownerType: OwnerType): PointTemplate
+
+  fun retrieveById(id: Long): PointTemplate
 }

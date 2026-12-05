@@ -2,12 +2,12 @@ package dev.teamuts.point.domain.exppoint.model
 
 import dev.teamuts.point.domain.balance.constant.OwnerType
 import dev.teamuts.point.domain.balance.model.PointBalanceTransaction
-import dev.teamuts.point.domain.common.model.Point
 import dev.teamuts.point.domain.exppoint.constant.ExpPointRecordStatus
 import dev.teamuts.shared.domain.annotation.DomainModel
 import dev.teamuts.shared.domain.constant.Currency
 import dev.teamuts.shared.domain.constant.ModelSourceType
 import dev.teamuts.shared.domain.model.BaseIdentifiableModel
+import dev.teamuts.shared.domain.model.Point
 import dev.teamuts.shared.utils.AppTimeUtils
 import java.math.BigDecimal
 import java.time.ZonedDateTime
@@ -74,8 +74,8 @@ private constructor(
         ownerType = ownerType,
         pointTransactionId = pointTransactionId,
         pointTemplateId = pointTemplateId,
-        totalAmount = Point.of(amount = totalAmount, currency = currency),
-        remainingAmount = Point.of(amount = remainingAmount, currency = currency),
+        totalAmount = Point.of(totalAmount, currency),
+        remainingAmount = Point.of(remainingAmount, currency),
         expiresAt = expiresAt,
         expiredAt = expiredAt,
         status = status,

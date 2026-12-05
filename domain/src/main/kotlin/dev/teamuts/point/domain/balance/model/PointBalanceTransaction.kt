@@ -4,11 +4,11 @@ import dev.teamuts.point.domain.balance.constant.BalanceOperationType
 import dev.teamuts.point.domain.balance.constant.BalanceTransactionType
 import dev.teamuts.point.domain.balance.constant.OwnerType
 import dev.teamuts.point.domain.balance.model.sub.PointBalanceAmount
-import dev.teamuts.point.domain.common.model.Point
 import dev.teamuts.shared.domain.annotation.DomainModel
 import dev.teamuts.shared.domain.constant.Currency
 import dev.teamuts.shared.domain.constant.ModelSourceType
 import dev.teamuts.shared.domain.model.BaseIdentifiableModel
+import dev.teamuts.shared.domain.model.Point
 import java.math.BigDecimal
 
 @DomainModel

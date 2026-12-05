@@ -1,0 +1,21 @@
+package dev.teamuts.point.domain.payment.model
+
+import dev.teamuts.point.domain.payment.constant.PaymentStatus
+import dev.teamuts.shared.domain.model.Money
+import java.time.ZonedDateTime
+
+interface PaymentDetails {
+  val paymentId: Long
+  val memberId: Long
+  val orderId: Long
+  val refundId: Long?
+  val extOrderNum: String
+  val serviceType: String
+  val paymentType: String
+  val paymentStatus: PaymentStatus
+  val payAmount: Money
+  val pointAmount: Money
+  val payMethodType: String
+  val pgProvider: String
+  val pgCompletedAt: ZonedDateTime?
+}

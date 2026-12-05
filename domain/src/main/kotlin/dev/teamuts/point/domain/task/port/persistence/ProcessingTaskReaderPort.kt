@@ -6,4 +6,6 @@ interface ProcessingTaskReaderPort {
   fun retrieveByPaymentEventId(paymentEventId: Long): ProcessingTask
 
   fun retrieveOrNullByPaymentEventId(paymentEventId: Long): ProcessingTask?
+
+  fun retrieveByIdWithLock(id: Long): ProcessingTask
 }

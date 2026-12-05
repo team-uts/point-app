@@ -11,4 +11,4 @@ CREATE TABLE IF NOT EXISTS `processing_tasks`
     updated_by              VARCHAR(30)         NULL COMMENT 'updater'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE INDEX ix_pt_paymenteventid ON processing_tasks (payment_event_id);
+CREATE INDEX uk_pt_paymenteventid_tasktype ON processing_tasks (payment_event_id, task_type);

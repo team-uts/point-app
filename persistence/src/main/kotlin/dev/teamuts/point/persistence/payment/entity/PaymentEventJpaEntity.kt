@@ -10,6 +10,7 @@ import dev.teamuts.shared.domain.constant.Currency
 import jakarta.persistence.*
 import java.math.BigDecimal
 import java.time.LocalDateTime
+import java.time.ZonedDateTime
 import org.hibernate.annotations.JdbcTypeCode
 import org.hibernate.type.SqlTypes
 
@@ -48,6 +49,7 @@ protected constructor(
   currency: Currency,
   payMethodType: String,
   pgProvider: String,
+  pgCompletedAt: ZonedDateTime?,
 ) : BaseTimeEntity() {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -187,6 +189,15 @@ protected constructor(
   var pgProvider: String = pgProvider
     protected set
 
+  @Column(
+    name = "pg_completed_at",
+    nullable = true,
+    columnDefinition = "DATETIME(6)",
+    comment = "PG completed at",
+  )
+  var pgCompletedAt: ZonedDateTime? = pgCompletedAt
+    protected set
+
   companion object {
     fun of(model: PaymentEvent): PaymentEventJpaEntity {
       return PaymentEventJpaEntity(
@@ -204,12 +215,17 @@ protected constructor(
         serviceType = model.serviceType,
         paymentType = model.paymentType,
         paymentStatus = model.paymentStatus,
-        payAmount = model.payAmount.amount,
-        pointAmount = model.pointAmount.amount,
+        payAmount = model.payAmount.value,
+        pointAmount = model.pointAmount.value,
         currency = model.currency,
         payMethodType = model.payMethodType,
         pgProvider = model.pgProvider,
+        pgCompletedAt = model.pgCompletedAt,
       )
     }
+  }
+
+  fun updateStatus(status: PaymentEventStatus) {
+    this.status = status
   }
 }

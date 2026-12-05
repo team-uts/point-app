@@ -60,10 +60,10 @@ class IssuanceTemplateTest {
     assertThat(issuanceTemplate.issuanceStartsAt).isEqualTo(issuanceStartsAt)
     assertThat(issuanceTemplate.issuanceEndsAt).isEqualTo(issuanceEndsAt)
     assertThat(issuanceTemplate.issuanceAmountType).isEqualTo(issuanceAmountType)
-    assertThat(issuanceTemplate.issuanceAmountValue)
-      .isEqualTo(issuanceAmountType.getAmountOrZero(issuanceAmount, issuanceCurrency).value)
-    assertThat(issuanceTemplate.issuancePercentageValue)
-      .isEqualTo(issuanceAmountType.getPercentageOrNull(issuancePercentage)?.value)
+    assertThat(issuanceTemplate.issuanceAmount)
+      .isEqualTo(issuanceAmountType.getAmountOrZero(issuanceAmount, issuanceCurrency))
+    assertThat(issuanceTemplate.issuancePercentage)
+      .isEqualTo(issuanceAmountType.getPercentageOrNull(issuancePercentage))
   }
 
   companion object {

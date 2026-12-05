@@ -27,4 +27,14 @@ class ProcessingTaskReaderAdapter(
       processingTaskConverter.convertToDomainModel(entity)
     }
   }
+
+  override fun retrieveByIdWithLock(id: Long): ProcessingTask {
+    return processingTaskRepository.findLockById(id)?.let { entity ->
+      processingTaskConverter.convertToDomainModel(entity)
+    }
+      ?: throw PersistenceException.notFound(
+        ProcessingTask::class.java,
+        id,
+      )
+  }
 }

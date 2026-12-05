@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS `payment_events`
     currency                CHAR(3)             NOT NULL COMMENT 'currency type (AUD)',
     payment_method_type     VARCHAR(32)         NOT NULL COMMENT 'payment method (CARD)',
     pg_provider             VARCHAR(32)         NOT NULL COMMENT 'PG provider',
+    pg_completed_at         DATETIME(6)         NULL     COMMENT 'PG completed at',
     created_at              DATETIME(6)         NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
     updated_at              DATETIME(6)         NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -1,7 +1,7 @@
 package dev.teamuts.point.domain.balance.model.sub
 
-import dev.teamuts.point.domain.common.model.Point
 import dev.teamuts.shared.domain.constant.Currency
+import dev.teamuts.shared.domain.model.Point
 import java.math.BigDecimal
 
 /** Immutable class representing the amount of points. */

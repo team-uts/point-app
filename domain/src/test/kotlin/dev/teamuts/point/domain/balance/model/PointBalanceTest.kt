@@ -5,8 +5,8 @@ import dev.teamuts.point.domain.balance.constant.BalanceTransactionType
 import dev.teamuts.point.domain.balance.constant.OwnerType
 import dev.teamuts.point.domain.balance.constant.PointBalanceStatus
 import dev.teamuts.point.domain.balance.model.sub.PointBalanceAmount
-import dev.teamuts.point.domain.common.model.Point
 import dev.teamuts.shared.domain.constant.Currency
+import dev.teamuts.shared.domain.model.Point
 import java.math.BigDecimal
 import java.util.stream.Stream
 import org.assertj.core.api.Assertions.assertThat
@@ -24,7 +24,7 @@ class PointBalanceTest {
       PointBalance.fromDatabase(
         id = 100L,
         memberId = 1L,
-        ownerType = OwnerType.CUSTOMER,
+        ownerType = OwnerType.USER,
         cashAmount = balanceCashAmount,
         expAmount = balanceExpAmount,
         totalAmount = balanceTotalAmount,

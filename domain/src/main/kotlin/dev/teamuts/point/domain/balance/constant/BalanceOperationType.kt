@@ -1,7 +1,7 @@
 package dev.teamuts.point.domain.balance.constant
 
 import dev.teamuts.point.domain.balance.model.sub.PointBalanceAmount
-import dev.teamuts.point.domain.common.model.Point
+import dev.teamuts.shared.domain.model.Point
 
 enum class BalanceOperationType(
   val calculate: (currentBalance: Point, pointAmount: Point) -> Point,

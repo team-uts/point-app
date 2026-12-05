@@ -1,22 +1,31 @@
 package dev.teamuts.point.domain.exppoint.model.sub
 
-import dev.teamuts.point.domain.exppoint.constant.PointIssuanceAmountType
-import dev.teamuts.shared.domain.constant.Currency
-import java.math.BigDecimal
+import dev.teamuts.point.domain.exppoint.error.ExpPointErrorCode
+import dev.teamuts.point.domain.exppoint.error.ExpPointException
+import dev.teamuts.shared.domain.model.Money
+import dev.teamuts.shared.domain.model.Point
 import java.time.ZonedDateTime
 
-interface IssuanceDetails {
+interface IssuanceDetails : IssuanceAmountDetails {
   val issuanceStartsAt: ZonedDateTime
 
   val issuanceEndsAt: ZonedDateTime
 
-  val issuanceAmountType: PointIssuanceAmountType
+  fun calculatePointAt(baseAmount: Money, dateTime: ZonedDateTime): Point {
+    // validate issuance period
+    check(canIssuePointsAt(dateTime)) {
+      throw ExpPointException.of(
+        errorCode = ExpPointErrorCode.POINT_ISSUANCE_DATETIME_FAILED,
+        issuanceStartsAt,
+        issuanceEndsAt,
+        dateTime,
+      )
+    }
 
-  val issuancePercentageValue: BigDecimal?
+    return super.calculatePoint(baseAmount)
+  }
 
-  val issuanceAmountValue: BigDecimal
-
-  val issuanceCurrency: Currency
-
-  val maxIssuanceAmountValue: BigDecimal
+  fun canIssuePointsAt(dateTime: ZonedDateTime): Boolean {
+    return dateTime.isAfter(issuanceStartsAt) && dateTime.isBefore(issuanceEndsAt)
+  }
 }

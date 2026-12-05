@@ -1,10 +1,9 @@
 package dev.teamuts.point.domain.exppoint.constant
 
-import dev.teamuts.point.domain.common.model.Point
 import dev.teamuts.point.domain.exppoint.model.sub.IssuanceDetails
 import dev.teamuts.shared.domain.constant.Currency
 import dev.teamuts.shared.domain.model.Percentage
-import dev.teamuts.shared.utils.BigDecimalUtils
+import dev.teamuts.shared.domain.model.Point
 import java.math.BigDecimal
 
 enum class PointIssuanceAmountType(
@@ -15,8 +14,7 @@ enum class PointIssuanceAmountType(
   FIXED(
     // issuanceAmount > 0 && issuanceAmount < maxIssuanceAmount
     validate = { t ->
-      BigDecimalUtils.isGreaterThanZero(t.issuanceAmountValue) &&
-        BigDecimalUtils.isLessThan(t.issuanceAmountValue, t.maxIssuanceAmountValue)
+      t.issuanceAmount.isGreaterThanZero && t.issuanceAmount.isLessThan(t.maxIssuanceAmount)
     },
     getAmountOrZero = { a, c -> Point.of(a, c) },
     getPercentageOrNull = { _ -> null },
@@ -24,12 +22,9 @@ enum class PointIssuanceAmountType(
   PERCENTAGE(
     validate = { t ->
       // issuancePercentage > 0 && issuancePercentage < 100 (and != null)
-      t.issuancePercentageValue != null &&
-        BigDecimalUtils.isGreaterThanZero(t.issuancePercentageValue) &&
-        BigDecimalUtils.isLessThan(
-          t.issuancePercentageValue,
-          Percentage.ONE_HUNDRED.value,
-        )
+      t.issuancePercentage?.run {
+        isGreaterThanZero && isLessThan(Percentage.ONE_HUNDRED)
+      } ?: false
     },
     getAmountOrZero = { _, c -> Point.zero(c) },
     getPercentageOrNull = { p -> p?.let { Percentage.of(it) } },

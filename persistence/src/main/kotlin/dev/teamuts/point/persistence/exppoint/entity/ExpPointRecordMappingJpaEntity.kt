@@ -89,7 +89,7 @@ protected constructor(
       return ExpPointRecordMappingJpaEntity(
         pointTransaction = pointTransaction,
         expPointRecord = expPointRecord,
-        amount = model.amount.amount,
+        amount = model.amount.value,
         currency = model.amount.currency,
       )
     }

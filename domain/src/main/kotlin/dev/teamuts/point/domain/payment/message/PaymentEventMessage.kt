@@ -5,6 +5,7 @@ import dev.teamuts.point.domain.payment.constant.PaymentStatus
 import dev.teamuts.shared.domain.constant.Currency
 import dev.teamuts.shared.event.BaseEventMessage
 import java.math.BigDecimal
+import java.time.ZonedDateTime
 
 class PaymentEventMessage(
   identifier: Long,
@@ -20,6 +21,7 @@ class PaymentEventMessage(
   val currency: Currency,
   val payMethodType: String,
   val pgProvider: String,
+  val pgCompletedAt: ZonedDateTime?,
 ) : BaseEventMessage(identifier) {
   fun resolvePaymentStatus(): PaymentStatus {
     return PaymentStatus.fromRaw(paymentStatus)

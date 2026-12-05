@@ -6,11 +6,11 @@ import dev.teamuts.point.domain.balance.constant.PointBalanceStatus
 import dev.teamuts.point.domain.balance.error.PointBalanceErrorCode
 import dev.teamuts.point.domain.balance.error.PointBalanceException
 import dev.teamuts.point.domain.balance.model.sub.PointBalanceAmount
-import dev.teamuts.point.domain.common.model.Point
 import dev.teamuts.shared.domain.annotation.DomainModel
 import dev.teamuts.shared.domain.constant.Currency
 import dev.teamuts.shared.domain.constant.ModelSourceType
 import dev.teamuts.shared.domain.model.BaseIdentifiableModel
+import dev.teamuts.shared.domain.model.Point
 import java.math.BigDecimal
 
 @DomainModel
@@ -125,11 +125,12 @@ private constructor(
     checkPointTransactionApplicable(pointTransaction)
 
     // update the balance amount based on the transaction
-    balanceAmount = pointTransaction.calculateNewBalanceAmount(balanceAmount)
-    println("updated balanceAmount: $balanceAmount")
+    // new balance amount = previous balance's total amount + tx's balance amount
+    this.balanceAmount = pointTransaction.calculateNewBalanceAmount(this.balanceAmount)
+
     // update the total amount based on the transaction
     totalAmount =
-      balanceAmount.getTotalPoint().also {
+      this.balanceAmount.getTotalPoint().also {
         // check the after balance amount is consistent with the calculated total amount
         check(pointTransaction.isSameAfterBalanceAmount(it)) {
           throw PointBalanceException.of(
@@ -141,7 +142,7 @@ private constructor(
       }
 
     // update the last transaction ID
-    lastTransactionId = pointTransaction.id
+    this.lastTransactionId = pointTransaction.id
   }
 
   private fun checkActivated() {
