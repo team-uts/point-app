@@ -20,24 +20,28 @@ abstract class BaseProcessingTaskProcessor(
       return
     }
 
-    processingTaskService.getProcessingTaskWithLock(processingTask.id).run {
-      try {
-        processTask(this)
+    processingTaskService
+      .getProcessingTaskLockedWithAllAssociations(
+        id = processingTask.id,
+      )
+      .run {
+        try {
+          processTask(this)
 
-        processingTaskService.complete(this)
-      } catch (e: BusinessException) {
-        // skip the task if it's not eligible for processing.
-        log.error { "[${e.errorCode}] - processing task: ${this.id}" }
+          processingTaskService.complete(this)
+        } catch (e: BusinessException) {
+          // skip the task if it's not eligible for processing.
+          log.error { "[${e.errorCode}] - processing task: ${this.id}" }
 
-        processingTaskService.skip(this)
-      } catch (e: Exception) {
-        // for any other unexpected exceptions, mark the task as failed.
-        log.error(e) { "Error occurred while processing task: ${this.id}" }
+          processingTaskService.skip(this)
+        } catch (e: Exception) {
+          // for any other unexpected exceptions, mark the task as failed.
+          log.error { "Error occurred while processing task: ${this.id}" }
 
-        processingTaskService.fail(this)
-        throw e
+          processingTaskService.fail(this)
+          throw e
+        }
       }
-    }
   }
 
   protected abstract fun processTask(processingTask: ProcessingTask)

@@ -19,8 +19,8 @@ class ProcessingTaskService(
     return processingTaskReaderPort.retrieveByPaymentEventId(paymentEvent.id)
   }
 
-  fun getProcessingTaskWithLock(id: Long): ProcessingTask {
-    return processingTaskReaderPort.retrieveByIdWithLock(id)
+  fun getProcessingTaskLockedWithAllAssociations(id: Long): ProcessingTask {
+    return processingTaskReaderPort.retrieveByIdWithLockAllJoining(id)
   }
 
   fun getProcessingTaskOrNull(paymentEvent: PaymentEvent): ProcessingTask? {
@@ -28,7 +28,10 @@ class ProcessingTaskService(
   }
 
   @AppTransactional
-  fun createInitProcessingTask(paymentEvent: PaymentEvent, type: TaskType): ProcessingTask {
+  fun createInitProcessingTaskWithPayEvent(
+    paymentEvent: PaymentEvent,
+    type: TaskType,
+  ): ProcessingTask {
     val initProcessingTask = ProcessingTask.init(paymentEvent = paymentEvent, type = type)
 
     return processingTaskStorePort.store(initProcessingTask)

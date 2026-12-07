@@ -137,6 +137,16 @@ private constructor(
     this.status = PaymentEventStatus.FAILED
   }
 
+  fun taskStored() {
+    checkPersisted()
+    this.status = PaymentEventStatus.TASK_STORED
+  }
+
+  fun completed() {
+    checkPersisted()
+    this.status = PaymentEventStatus.COMPLETED
+  }
+
   fun copy(): PaymentEvent {
     return PaymentEvent(
       id = this.id,

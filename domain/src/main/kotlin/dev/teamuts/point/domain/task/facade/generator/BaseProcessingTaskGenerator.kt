@@ -50,7 +50,7 @@ abstract class BaseProcessingTaskGenerator(
   protected abstract fun generateTask(paymentEvent: PaymentEvent): ProcessingTask?
 
   protected fun createInitProcessingTask(paymentEvent: PaymentEvent): ProcessingTask {
-    return processingTaskService.createInitProcessingTask(
+    return processingTaskService.createInitProcessingTaskWithPayEvent(
       paymentEvent = paymentEvent,
       type = targetTaskType,
     )

@@ -16,10 +16,7 @@ class PaymentEventService(
   private val paymentEventUpdatePort: PaymentEventUpdatePort,
 ) {
   /** process in a new transaction to create new one regardless of the outer operations. */
-  fun getPaymentEventOrNull(
-    message: PaymentEventMessage,
-    qMetadata: MsgQueueMetadata,
-  ): PaymentEvent? {
+  fun getPaymentEventOrNull(message: PaymentEventMessage): PaymentEvent? {
     // find by producerEventId (identifier)
     return paymentEventReaderPort.retrieveOrNullByProducerEventId(
       producerEventId = message.identifier,
@@ -47,8 +44,20 @@ class PaymentEventService(
   }
 
   @AppTransactional
+  fun markTaskStored(paymentEvent: PaymentEvent) {
+    paymentEvent.taskStored()
+    paymentEventUpdatePort.updateStatus(paymentEvent)
+  }
+
+  @AppTransactional
   fun failPaymentEvent(paymentEvent: PaymentEvent) {
     paymentEvent.failed()
+    paymentEventUpdatePort.updateStatus(paymentEvent)
+  }
+
+  @AppTransactional
+  fun completePaymentEvent(paymentEvent: PaymentEvent) {
+    paymentEvent.completed()
     paymentEventUpdatePort.updateStatus(paymentEvent)
   }
 }

@@ -1,5 +1,6 @@
 package dev.teamuts.point.persistence.task.mapper
 
+import dev.teamuts.point.domain.payment.model.PaymentEvent
 import dev.teamuts.point.domain.task.model.ProcessingTask
 import dev.teamuts.point.persistence.payment.entity.PaymentEventJpaEntity
 import dev.teamuts.point.persistence.task.entity.ProcessingTaskJpaEntity
@@ -23,6 +24,20 @@ class ProcessingTaskConverter {
       status = entity.status,
       type = entity.type,
       startedAt = entity.startedAt,
+    )
+  }
+
+  fun convertToDomainModelWithAssociations(
+    entity: ProcessingTaskJpaEntity,
+    paymentEvent: PaymentEvent,
+  ): ProcessingTask {
+    return ProcessingTask.fromDatabaseWithAssociations(
+      id = entity.id,
+      status = entity.status,
+      type = entity.type,
+      startedAt = entity.startedAt,
+      paymentEvent = paymentEvent,
+      pointEarning = null,
     )
   }
 }

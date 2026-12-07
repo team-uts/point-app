@@ -23,7 +23,7 @@ private constructor(
   status: ProcessingTaskStatus,
   val type: TaskType,
   val startedAt: LocalDateTime?, // UTC fixed
-  private val paymentEvent: PaymentEvent?,
+  private var paymentEvent: PaymentEvent?,
   private var pointEarning: PointEarning?,
 ) : BaseIdentifiableModel<Long>(id, sourceType) {
   var status: ProcessingTaskStatus = status
@@ -57,6 +57,25 @@ private constructor(
         pointEarning = null,
       )
     }
+
+    fun fromDatabaseWithAssociations(
+      id: Long,
+      status: ProcessingTaskStatus,
+      type: TaskType,
+      startedAt: LocalDateTime?,
+      paymentEvent: PaymentEvent?,
+      pointEarning: PointEarning?,
+    ): ProcessingTask {
+      return ProcessingTask(
+        id = id,
+        sourceType = ModelSourceType.DATABASE,
+        status = status,
+        type = type,
+        startedAt = startedAt,
+        paymentEvent = paymentEvent,
+        pointEarning = pointEarning,
+      )
+    }
   }
 
   fun getPointEarning(): PointEarning {
@@ -75,11 +94,22 @@ private constructor(
     return requireNotNull(paymentEvent).memberId
   }
 
-  // FIXME
   fun associatePointEarning(pointEarning: PointEarning) {
     checkPersisted()
+    check(this.pointEarning == null) {
+      "PointEarning is already associated with this ProcessingTask. (taskId: ${this.id})"
+    }
 
     this.pointEarning = pointEarning
+  }
+
+  fun associatePaymentEvent(paymentEvent: PaymentEvent) {
+    checkPersisted()
+    check(this.paymentEvent == null) {
+      "PaymentEvent is already associated with this ProcessingTask. (taskId: ${this.id})"
+    }
+
+    this.paymentEvent = paymentEvent
   }
 
   fun isCompleted(): Boolean {

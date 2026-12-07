@@ -6,10 +6,7 @@ import dev.teamuts.point.domain.task.constant.TaskType
 import dev.teamuts.point.domain.task.model.ProcessingTask
 import dev.teamuts.point.domain.task.service.ProcessingTaskService
 import dev.teamuts.shared.data.annotation.AppTransactional
-import io.github.oshai.kotlinlogging.KotlinLogging
 import org.springframework.stereotype.Component
-
-private val log = KotlinLogging.logger {}
 
 @Component
 class MembershipPointEarnTaskProcessor(

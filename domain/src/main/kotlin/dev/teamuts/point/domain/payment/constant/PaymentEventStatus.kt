@@ -5,4 +5,5 @@ enum class PaymentEventStatus {
   FAILED,
   TASK_STORED,
   SKIPPED,
+  COMPLETED,
 }

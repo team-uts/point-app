@@ -4,6 +4,7 @@ import dev.teamuts.point.domain.exppoint.constant.PointEarningType
 import dev.teamuts.point.domain.exppoint.constant.PointIssuanceAmountType
 import dev.teamuts.point.domain.exppoint.model.PointEarning
 import dev.teamuts.point.persistence.common.entity.BaseTimeEntity
+import dev.teamuts.point.persistence.task.entity.ProcessingTaskJpaEntity
 import dev.teamuts.shared.data.constant.DatabaseNaming.PREFIX_INDEX
 import dev.teamuts.shared.domain.constant.Currency
 import jakarta.persistence.*
@@ -28,7 +29,7 @@ private const val TABLE_ABBR = "pte"
 class PointEarningJpaEntity
 protected constructor(
   memberId: Long,
-  processingTaskId: Long,
+  processingTask: ProcessingTaskJpaEntity,
   earningType: PointEarningType,
   pointTemplateId: Long,
   issuanceType: PointIssuanceAmountType,
@@ -47,8 +48,9 @@ protected constructor(
   var memberId: Long = memberId
     protected set
 
-  @Column(name = "processing_task_id", nullable = false)
-  var processingTaskId: Long = processingTaskId
+  @OneToOne(fetch = FetchType.LAZY, optional = false)
+  @JoinColumn(name = "processing_task_id", nullable = false, unique = true)
+  var processingTask: ProcessingTaskJpaEntity = processingTask
     protected set
 
   @Enumerated(EnumType.STRING)
@@ -85,10 +87,10 @@ protected constructor(
     protected set
 
   companion object {
-    fun of(model: PointEarning): PointEarningJpaEntity {
+    fun of(model: PointEarning, processingTask: ProcessingTaskJpaEntity): PointEarningJpaEntity {
       return PointEarningJpaEntity(
         memberId = model.memberId,
-        processingTaskId = model.processingTaskId,
+        processingTask = processingTask,
         earningType = model.earningType,
         pointTemplateId = model.pointTemplateId,
         issuanceType = model.issuanceAmountType,

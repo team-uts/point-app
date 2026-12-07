@@ -27,6 +27,9 @@ class ProcessingTaskStoreAdapter(
 
     val savedEntity = processingTaskRepository.save(entity)
 
-    return processingTaskConverter.convertToDomainModel(savedEntity)
+    return processingTaskConverter.convertToDomainModelWithAssociations(
+      entity = savedEntity,
+      paymentEvent = processingTask.getPaymentEvent(),
+    )
   }
 }

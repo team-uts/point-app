@@ -28,7 +28,8 @@ class ProcessingTaskReaderAdapter(
     }
   }
 
-  override fun retrieveByIdWithLock(id: Long): ProcessingTask {
+  override fun retrieveByIdWithLockAllJoining(id: Long): ProcessingTask {
+    // FIXME: joining pointEarning, paymentEvent....
     return processingTaskRepository.findLockById(id)?.let { entity ->
       processingTaskConverter.convertToDomainModel(entity)
     }

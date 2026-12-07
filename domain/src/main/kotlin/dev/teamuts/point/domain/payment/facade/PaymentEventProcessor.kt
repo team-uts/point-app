@@ -13,8 +13,7 @@ class PaymentEventProcessor(
 ) {
   fun processEventMessage(message: PaymentEventMessage, qMetadata: MsgQueueMetadata) {
     // 1. find payment event by producerEventId (with kafkaOffset, if any).
-    val paymentEvent =
-      paymentEventService.getPaymentEventOrNull(message = message, qMetadata = qMetadata)
+    val paymentEvent = paymentEventService.getPaymentEventOrNull(message)
 
     // 1-1. if payment event already exists, skip the processing.
     if (paymentEvent != null) {
