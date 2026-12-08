@@ -116,6 +116,10 @@ private constructor(
     return paymentEvent != null && requireNotNull(paymentEvent).isPersisted
   }
 
+  fun hasPointEarning(): Boolean {
+    return pointEarning != null && requireNotNull(pointEarning).isPersisted
+  }
+
   fun isCompleted(): Boolean {
     return status == ProcessingTaskStatus.COMPLETED
   }

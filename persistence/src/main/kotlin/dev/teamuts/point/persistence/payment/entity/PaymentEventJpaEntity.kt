@@ -11,11 +11,13 @@ import jakarta.persistence.*
 import java.math.BigDecimal
 import java.time.LocalDateTime
 import java.time.ZonedDateTime
+import org.hibernate.annotations.DynamicUpdate
 import org.hibernate.annotations.JdbcTypeCode
 import org.hibernate.type.SqlTypes
 
 private const val TABLE_ABBR = "pe"
 
+@DynamicUpdate
 @Entity
 @Table(
   catalog = "point",

@@ -7,10 +7,12 @@ import dev.teamuts.point.persistence.common.entity.BaseAuditableEntity
 import dev.teamuts.shared.data.constant.DatabaseNaming.PREFIX_UNIQUE
 import dev.teamuts.shared.domain.constant.Currency
 import jakarta.persistence.*
+import org.hibernate.annotations.DynamicUpdate
 import java.math.BigDecimal
 
 private const val TABLE_ABBR = "pb"
 
+@DynamicUpdate
 @Entity
 @Table(
   catalog = "point",

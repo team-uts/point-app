@@ -8,11 +8,13 @@ import dev.teamuts.point.persistence.payment.entity.PaymentEventJpaEntity
 import dev.teamuts.shared.data.constant.DatabaseNaming.PREFIX_UNIQUE
 import jakarta.persistence.*
 import java.time.LocalDateTime
+import org.hibernate.annotations.DynamicUpdate
 import org.hibernate.annotations.JdbcTypeCode
 import org.hibernate.type.SqlTypes
 
 private const val TABLE_ABBR = "pe"
 
+@DynamicUpdate
 @Entity
 @Table(
   catalog = "point",
