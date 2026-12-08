@@ -15,15 +15,25 @@ abstract class BaseProcessingTaskProcessor(
 ) : ProviderService<TaskType> {
   @AppTransactional
   open fun process(processingTask: ProcessingTask) {
-    // if it's already completed, pass the task.
-    if (processingTask.isCompleted()) {
+    // if it's already completed or skipped, pass the task.
+    if (processingTask.isCompleted() || processingTask.isSkipped()) {
       return
     }
 
+    // it should have its payment event to process based on the event.
+    if (processingTask.hasPaymentEvent().not()) {
+      throw IllegalStateException(
+        "Processing task must have a payment event to process. taskId: ${processingTask.id}",
+      )
+    }
+
     processingTaskService
-      .getProcessingTaskLockedWithAllAssociations(
+      .getProcessingTaskWithLock(
         id = processingTask.id,
       )
+      .also {
+        it.associatePaymentEvent(processingTask.getPaymentEvent())
+      }
       .run {
         try {
           processTask(this)

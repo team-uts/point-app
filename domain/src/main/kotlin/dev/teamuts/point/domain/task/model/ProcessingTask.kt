@@ -112,8 +112,16 @@ private constructor(
     this.paymentEvent = paymentEvent
   }
 
+  fun hasPaymentEvent(): Boolean {
+    return paymentEvent != null && requireNotNull(paymentEvent).isPersisted
+  }
+
   fun isCompleted(): Boolean {
     return status == ProcessingTaskStatus.COMPLETED
+  }
+
+  fun isSkipped(): Boolean {
+    return status == ProcessingTaskStatus.SKIPPED
   }
 
   fun completed() {

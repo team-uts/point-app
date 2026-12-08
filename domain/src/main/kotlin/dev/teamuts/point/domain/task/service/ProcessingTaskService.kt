@@ -19,8 +19,8 @@ class ProcessingTaskService(
     return processingTaskReaderPort.retrieveByPaymentEventId(paymentEvent.id)
   }
 
-  fun getProcessingTaskLockedWithAllAssociations(id: Long): ProcessingTask {
-    return processingTaskReaderPort.retrieveByIdWithLockAllJoining(id)
+  fun getProcessingTaskWithLock(id: Long): ProcessingTask {
+    return processingTaskReaderPort.retrieveByIdWithLock(id)
   }
 
   fun getProcessingTaskOrNull(paymentEvent: PaymentEvent): ProcessingTask? {
