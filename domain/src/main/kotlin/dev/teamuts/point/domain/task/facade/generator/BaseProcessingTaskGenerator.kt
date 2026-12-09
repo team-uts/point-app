@@ -22,7 +22,8 @@ abstract class BaseProcessingTaskGenerator(
   private val targetTaskType: TaskType,
 ) : ProviderService<PaymentEventType> {
   @Autowired private lateinit var processingTaskService: ProcessingTaskService
-  protected val taskRule: ProcessingTaskRule = ProcessingTaskRule.fromTaskType(targetTaskType)
+
+  private val taskRule: ProcessingTaskRule = ProcessingTaskRule.fromTaskType(targetTaskType)
 
   fun generateTaskOrPass(paymentEvent: PaymentEvent): ProcessingTask? =
     try {

@@ -13,18 +13,16 @@ class RestClientConfig(
   private val serviceClientProps: ServiceClientProperties,
   private val httpClientSettings: HttpClientSettings,
   private val requestFactoryBuilder: ClientHttpRequestFactoryBuilder<*>,
+  private val builder: RestClient.Builder,
 ) {
   @Bean("verticalRestClient")
-  fun verticalRestClient(builder: RestClient.Builder): RestClient {
-    return builder
-      .baseUrl(serviceClientProps.vertical.baseUrl)
-      .applyRequestFactory(serviceClientProps.vertical)
-      .build()
+  fun verticalRestClient(): RestClient {
+    return applyServiceClient(serviceClientProps.vertical)
   }
 
-  private fun RestClient.Builder.applyRequestFactory(
+  private fun applyServiceClient(
     clientProps: ServiceClientProperties.ClientProperties,
-  ): RestClient.Builder {
+  ): RestClient {
     val requestFactory =
       requestFactoryBuilder.build(
         HttpClientSettings.defaults()
@@ -33,6 +31,6 @@ class RestClientConfig(
           .orElse(httpClientSettings),
       )
 
-    return this.requestFactory(requestFactory)
+    return builder.baseUrl(clientProps.baseUrl).requestFactory(requestFactory).build()
   }
 }

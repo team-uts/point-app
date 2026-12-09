@@ -7,12 +7,15 @@ import dev.teamuts.shared.data.annotation.AppTransactional
 import dev.teamuts.shared.error.exception.BusinessException
 import dev.teamuts.shared.utils.provider.ProviderService
 import io.github.oshai.kotlinlogging.KotlinLogging
+import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.context.MessageSource
 
 private val log = KotlinLogging.logger {}
 
-abstract class BaseProcessingTaskProcessor(
-  private val processingTaskService: ProcessingTaskService,
-) : ProviderService<TaskType> {
+abstract class BaseProcessingTaskProcessor : ProviderService<TaskType> {
+  @field:Autowired private lateinit var processingTaskService: ProcessingTaskService
+  @field:Autowired private lateinit var messageSource: MessageSource
+
   @AppTransactional
   open fun process(processingTask: ProcessingTask) {
     // if it's already completed or skipped, pass the task.
@@ -40,8 +43,12 @@ abstract class BaseProcessingTaskProcessor(
 
           processingTaskService.complete(this)
         } catch (e: BusinessException) {
+          val errorMessage = messageSource.getMessage(e.errorCode.messageKey, e.args, null)
+
           // skip the task if it's not eligible for processing.
-          log.error { "[${e.errorCode}] - processing task: ${this.id}" }
+          log.error {
+            "[${e.errorCode}] $errorMessage - processing task: ${this.id}"
+          }
 
           processingTaskService.skip(this)
         } catch (e: Exception) {

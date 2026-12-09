@@ -17,7 +17,7 @@ class MembershipApiClient(
   ): MembershipEligibilityResponse {
     return verticalRestClient
       .get()
-      .uri("/v1/membership/eligibility") {
+      .uri("/v1/memberships/eligibility") {
         it.queryParam("memberId", memberId).queryParam("transactedAt", transactedAt).build()
       }
       .retrieve()

@@ -5,7 +5,6 @@ import dev.teamuts.point.domain.exppoint.facade.ExpPointExecutor
 import dev.teamuts.point.domain.exppoint.service.PointEarningService
 import dev.teamuts.point.domain.task.constant.TaskType
 import dev.teamuts.point.domain.task.model.ProcessingTask
-import dev.teamuts.point.domain.task.service.ProcessingTaskService
 import dev.teamuts.shared.data.annotation.AppTransactional
 import org.springframework.stereotype.Component
 
@@ -13,8 +12,7 @@ import org.springframework.stereotype.Component
 class MembershipPointEarnTaskProcessor(
   private val expPointExecutor: ExpPointExecutor,
   private val pointEarningService: PointEarningService,
-  processingTaskService: ProcessingTaskService,
-) : BaseProcessingTaskProcessor(processingTaskService) {
+) : BaseProcessingTaskProcessor() {
   override fun supports(key: TaskType): Boolean {
     return key == TaskType.EARN_MEMBERSHIP_POINTS
   }

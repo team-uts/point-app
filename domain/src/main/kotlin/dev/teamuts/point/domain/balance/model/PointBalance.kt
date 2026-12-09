@@ -86,6 +86,10 @@ private constructor(
     }
   }
 
+  fun isActive(): Boolean {
+    return status == PointBalanceStatus.ACTIVE
+  }
+
   /** @return current balance total amount + new balance amount */
   fun getValidBalanceTotalAmount(
     newBalanceAmount: PointBalanceAmount,
@@ -145,10 +149,29 @@ private constructor(
     this.lastTransactionId = pointTransaction.id
   }
 
+  fun canUsePoint(pointAmount: Point): Boolean {
+    // check currency consistency
+    if (totalAmount.currency != pointAmount.currency) {
+      throw PointBalanceException.of(
+        errorCode = PointBalanceErrorCode.INVALID_POINT_USAGE_CURRENCY,
+        totalAmount.currency,
+        pointAmount.currency,
+      )
+    }
+
+    // check balance status
+    if (isNotPersisted || isActive().not()) {
+      return false
+    }
+
+    // total amount >= point amount for usage
+    return totalAmount.isGreaterThanOrEqualTo(pointAmount)
+  }
+
   private fun checkActivated() {
     checkPersisted()
 
-    check(status == PointBalanceStatus.ACTIVE) {
+    check(isActive()) {
       throw PointBalanceException.of(
         errorCode = PointBalanceErrorCode.INVALID_STATUS,
         status,
