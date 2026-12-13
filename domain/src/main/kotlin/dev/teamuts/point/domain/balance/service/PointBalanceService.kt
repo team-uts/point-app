@@ -12,12 +12,12 @@ import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Propagation
 
 @Service
-@AppTransactional
 class PointBalanceService(
   private val pointBalanceReaderPort: PointBalanceReaderPort,
   private val pointBalanceUpdatePort: PointBalanceUpdatePort,
   private val pointBalanceStorePort: PointBalanceStorePort,
 ) {
+  @AppTransactional
   fun getPointBalanceByIdWithLock(balanceId: Long): PointBalance {
     return pointBalanceReaderPort.retrieveByIdWithLock(balanceId)
   }
@@ -51,6 +51,7 @@ class PointBalanceService(
       )
   }
 
+  @AppTransactional
   fun updateBalanceAfterPointProcess(
     pointBalance: PointBalance,
     pointTransaction: PointBalanceTransaction,

@@ -68,12 +68,15 @@ private constructor(
 
     fun redeemPoints(
       pointBalance: PointBalance,
-      redeemAmounts: PointBalanceAmount,
       payment: PaymentDetails,
       latestTransaction: PointBalanceTransaction?,
     ): PointBalanceTransaction {
       val transactionType = BalanceTransactionType.REDEEM
       val operationType = transactionType.resolveOperationType()
+
+      // calculate new balance amount for debit points
+      val debitBalanceAmount: PointBalanceAmount =
+        pointBalance.calculateDebitBalanceAmount(payment.pointAmount)
 
       return PointBalanceTransaction(
         sourceType = ModelSourceType.LOGIC,
@@ -81,14 +84,14 @@ private constructor(
         ownerType = pointBalance.ownerType,
         transactionType = transactionType,
         operationType = operationType,
-        balanceAmount = redeemAmounts,
+        balanceAmount = debitBalanceAmount,
         afterBalanceAmount =
           latestTransaction?.calculateNewAfterBalanceAmount(
-            balanceAmount = redeemAmounts,
+            balanceAmount = debitBalanceAmount,
             operationType = operationType,
           )
             ?: pointBalance.getValidNewBalanceTotalAmount(
-              newBalanceAmount = redeemAmounts,
+              newBalanceAmount = debitBalanceAmount,
               operationType = operationType,
             ),
         paymentType = payment.paymentType,

@@ -24,7 +24,7 @@ class PointBalanceTest {
       PointBalance.fromDatabase(
         id = 100L,
         memberId = 1L,
-        ownerType = OwnerType.USER,
+        ownerType = OwnerType.TAXI,
         cashAmount = balanceCashAmount,
         expAmount = balanceExpAmount,
         adjustAmount = BigDecimal.ZERO,

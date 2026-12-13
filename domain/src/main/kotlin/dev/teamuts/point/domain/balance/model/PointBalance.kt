@@ -127,26 +127,40 @@ private constructor(
   fun updateBalanceAfterTransaction(pointTransaction: PointBalanceTransaction) {
     checkActivated()
 
-    // check the last transaction ID to ensure the transaction is applied in order
-    checkPointTransactionApplicable(pointTransaction)
+    val checkCondition = { condition: Boolean ->
+      check(condition) {
+        throw PointBalanceException.of(
+          errorCode = PointBalanceErrorCode.INVALID_POINT_TRANSACTION_FOR_CALCULATION,
+          this.id,
+          pointTransaction.id,
+        )
+      }
+    }
 
+    // check the last transaction ID to ensure the transaction is applied in order
+    lastTransactionId.also {
+      checkCondition(it == null || it < pointTransaction.id)
+    }
+
+    // **UPDATE POINT**
     // update the balance amount based on the transaction
     // new balance amount = previous balance's total amount + tx's balance amount
     this.balanceAmount = pointTransaction.calculateNewBalanceAmount(this.balanceAmount)
 
+    // check the negative balance condition.
+    if (this.ownerType.allowNegative.not()) {
+      checkCondition(this.balanceAmount.hasNegativeAmount())
+    }
+
+    // **UPDATE POINT**
     // update the total amount based on the transaction
     totalAmount =
       this.balanceAmount.getTotalPoint().also {
         // check that the after balance amount is consistent with the calculated total amount
-        check(pointTransaction.isSameAfterBalanceAmount(it)) {
-          throw PointBalanceException.of(
-            errorCode = PointBalanceErrorCode.INVALID_POINT_TRANSACTION_FOR_CALCULATION,
-            this.id,
-            pointTransaction.id,
-          )
-        }
+        checkCondition(pointTransaction.isSameAfterBalanceAmount(it))
       }
 
+    // **UPDATE POINT**
     // update the last transaction ID
     this.lastTransactionId = pointTransaction.id
   }
@@ -170,8 +184,20 @@ private constructor(
     return totalAmount.isGreaterThanOrEqualTo(pointAmount)
   }
 
+  /** Calculate each debit balance amount according to the debit rule. */
   fun calculateDebitBalanceAmount(debitPoint: Point): PointBalanceAmount {
     checkActivated()
+
+    // When this balance is not allowed to have negative balance
+    // check if the debit point can be deducted from the current balance.
+    if (ownerType.allowNegative.not() && canDebitPoint(debitPoint).not()) {
+      throw PointBalanceException.of(
+        errorCode = PointBalanceErrorCode.CANNOT_DEBIT_POINT,
+        memberId,
+        totalAmount,
+        debitPoint,
+      )
+    }
 
     // check currency consistency
     if (balanceAmount.currency != debitPoint.currency) {
@@ -196,18 +222,6 @@ private constructor(
         errorCode = PointBalanceErrorCode.INVALID_STATUS,
         status,
       )
-    }
-  }
-
-  private fun checkPointTransactionApplicable(pointTransaction: PointBalanceTransaction) {
-    lastTransactionId.also {
-      check(it == null || it < pointTransaction.id) {
-        throw PointBalanceException.of(
-          errorCode = PointBalanceErrorCode.INVALID_POINT_TRANSACTION_FOR_CALCULATION,
-          this.id,
-          pointTransaction.id,
-        )
-      }
     }
   }
 }

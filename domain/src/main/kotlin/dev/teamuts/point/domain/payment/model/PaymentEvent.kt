@@ -36,8 +36,6 @@ private constructor(
   override val pgProvider: String,
   override val pgCompletedAt: ZonedDateTime?,
 ) : BaseIdentifiableModel<Long>(id, sourceType), PaymentDetails {
-  val currency: Currency = payAmount.currency
-
   var status: PaymentEventStatus = status
     private set
 

@@ -14,6 +14,10 @@ private constructor(
 ) {
   val currency: Currency = cashAmount.currency
 
+  init {
+    check(cashAmount.isGreaterThanOrEqualToZero && expAmount.isGreaterThanOrEqualToZero)
+  }
+
   companion object {
     val CASH_AMOUNT_PROPERTY: KProperty1<PointBalanceAmount, Point> = PointBalanceAmount::cashAmount
     val EXP_AMOUNT_PROPERTY: KProperty1<PointBalanceAmount, Point> = PointBalanceAmount::expAmount
@@ -80,6 +84,10 @@ private constructor(
     return cashAmount.plus(expAmount)
   }
 
+  fun hasNegativeAmount(): Boolean {
+    return cashAmount.isLessThanZero || expAmount.isLessThanZero || adjustAmount.isLessThanZero
+  }
+
   /** Overrides PointBalanceAmount for comparison based on cashAmount and expAmount values. */
   override fun equals(other: Any?): Boolean {
     if (this === other) return true
@@ -87,6 +95,7 @@ private constructor(
 
     if (cashAmount != other.cashAmount) return false
     if (expAmount != other.expAmount) return false
+    if (adjustAmount != other.adjustAmount) return false
 
     return true
   }
@@ -94,10 +103,11 @@ private constructor(
   override fun hashCode(): Int {
     var result = cashAmount.hashCode()
     result = 31 * result + expAmount.hashCode()
+    result = 31 * result + adjustAmount.hashCode()
     return result
   }
 
   override fun toString(): String {
-    return "BalanceAmount(cashAmount=$cashAmount, expAmount=$expAmount)"
+    return "BalanceAmount(cashAmount=$cashAmount, expAmount=$expAmount, adjustAmount=$adjustAmount)"
   }
 }

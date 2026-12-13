@@ -20,6 +20,11 @@ enum class PointDebitOrderRule(
       ),
   );
 
+  /**
+   * Calculate each debit balance amount according to the rule's order.
+   *
+   * (e.g., [BASIC] order: exp -> adjust -> cash)
+   */
   fun calculateDebitBalanceAmount(
     currentBalanceAmount: PointBalanceAmount,
     totalDebitPoint: Point,
