@@ -2,14 +2,18 @@ package dev.teamuts.point.domain.exppoint.facade
 
 import dev.teamuts.point.domain.balance.constant.OwnerType
 import dev.teamuts.point.domain.balance.facade.PointBalanceFacade
+import dev.teamuts.point.domain.balance.model.PointBalance
+import dev.teamuts.point.domain.balance.model.PointBalanceTransaction
 import dev.teamuts.point.domain.balance.service.PointBalanceService
 import dev.teamuts.point.domain.balance.service.PointBalanceTransactionService
 import dev.teamuts.point.domain.exppoint.model.PointEarningDetails
+import dev.teamuts.point.domain.exppoint.service.ExpPointRecordMappingService
 import dev.teamuts.point.domain.exppoint.service.ExpPointRecordService
 import dev.teamuts.point.domain.exppoint.service.PointTemplateService
 import dev.teamuts.point.domain.payment.model.PaymentDetails
 import dev.teamuts.shared.data.annotation.AppTransactional
 import dev.teamuts.shared.error.exception.ApiInternalException
+import java.time.ZonedDateTime
 import org.springframework.stereotype.Service
 
 @Service
@@ -19,6 +23,7 @@ class ExpPointExecutor(
   private val pointTemplateService: PointTemplateService,
   private val pointBalanceTransactionService: PointBalanceTransactionService,
   private val expPointRecordService: ExpPointRecordService,
+  private val expPointRecordMappingService: ExpPointRecordMappingService,
 ) {
   @AppTransactional
   @Throws(ApiInternalException::class)
@@ -60,5 +65,41 @@ class ExpPointExecutor(
       pointBalance = pointBalance,
       pointTransaction = pointTransaction,
     )
+  }
+
+  @AppTransactional
+  fun recordUseExpPoints(
+    pointBalance: PointBalance,
+    pointTransaction: PointBalanceTransaction,
+    usedAt: ZonedDateTime,
+  ) {
+    // if the balance didn't use any exp points, then just end.
+    if (pointTransaction.hasExpPoints().not()) {
+      return
+    }
+
+    // get all usable exp point records for the point balance. (with lock)
+    val expPointRecords =
+      expPointRecordService.getUsableExpPointRecordsWithLock(
+        balanceId = pointBalance.id,
+        usedAt = usedAt,
+      )
+
+    expPointRecords.recordUsedPointForEach(
+      usedPoint = pointTransaction.balanceAmount.expAmount,
+    ) { expPointRecord, eachUsedPoint ->
+      // create expirable point record mapping
+      expPointRecordMappingService.createNewMapping(
+        expPointRecord = expPointRecord,
+        pointTransaction = pointTransaction,
+        point = eachUsedPoint,
+      )
+
+      // update expirable point record
+      expPointRecordService.updateRemainingPointAfterUse(
+        expPointRecord = expPointRecord,
+        usedPoint = eachUsedPoint,
+      )
+    }
   }
 }

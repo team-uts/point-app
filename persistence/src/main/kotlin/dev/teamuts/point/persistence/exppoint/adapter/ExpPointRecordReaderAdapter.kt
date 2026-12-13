@@ -1,6 +1,6 @@
 package dev.teamuts.point.persistence.exppoint.adapter
 
-import dev.teamuts.point.domain.exppoint.model.ExpPointRecord
+import dev.teamuts.point.domain.exppoint.model.ExpPointRecords
 import dev.teamuts.point.domain.exppoint.port.ExpPointRecordReaderPort
 import dev.teamuts.point.persistence.exppoint.mapper.ExpPointRecordConverter
 import dev.teamuts.point.persistence.exppoint.repository.ExpPointRecordRepository
@@ -17,15 +17,18 @@ class ExpPointRecordReaderAdapter(
   override fun retrieveAllUsableRecordsByBalanceIdWithLock(
     balanceId: Long,
     usedAt: ZonedDateTime,
-  ): List<ExpPointRecord> {
+  ): ExpPointRecords {
     val usableRecordIds =
       expPointRecordRepository.findAllUsableRecordIdsByBalanceId(
         balanceId = balanceId,
         usedAt = usedAt,
       )
 
-    return expPointRecordRepository.findAllByIdsWithLock(usableRecordIds).map { entity ->
-      expPointRecordConverter.convertToDomainModel(entity)
-    }
+    return ExpPointRecords.ofOrEmpty(
+      records =
+        expPointRecordRepository.findAllByIdsWithLock(usableRecordIds).map { entity ->
+          expPointRecordConverter.convertToDomainModel(entity)
+        },
+    )
   }
 }

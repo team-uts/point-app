@@ -9,6 +9,7 @@ import dev.teamuts.shared.domain.constant.Currency
 import dev.teamuts.shared.domain.constant.ModelSourceType
 import dev.teamuts.shared.domain.model.BaseIdentifiableModel
 import dev.teamuts.shared.domain.model.Money
+import dev.teamuts.shared.domain.model.Point
 import java.math.BigDecimal
 import java.time.ZonedDateTime
 
@@ -30,7 +31,7 @@ private constructor(
   override val paymentType: String,
   override val paymentStatus: PaymentStatus,
   override val payAmount: Money,
-  override val pointAmount: Money,
+  override val pointAmount: Point,
   override val payMethodType: String,
   override val pgProvider: String,
   override val pgCompletedAt: ZonedDateTime?,
@@ -57,7 +58,7 @@ private constructor(
         paymentType = message.paymentType,
         paymentStatus = message.resolvePaymentStatus(),
         payAmount = Money.of(message.payAmount, message.currency),
-        pointAmount = Money.of(message.pointAmount, message.currency),
+        pointAmount = Point.of(message.pointAmount, message.currency),
         payMethodType = message.payMethodType,
         pgProvider = message.pgProvider,
         pgCompletedAt = message.pgCompletedAt,
@@ -100,7 +101,7 @@ private constructor(
         paymentType = paymentType,
         paymentStatus = paymentStatus,
         payAmount = Money.of(payAmount, currency),
-        pointAmount = Money.of(pointAmount, currency),
+        pointAmount = Point.of(pointAmount, currency),
         payMethodType = payMethodType,
         pgProvider = pgProvider,
         pgCompletedAt = pgCompletedAt,
@@ -118,13 +119,6 @@ private constructor(
 
   fun hasRefundReference(): Boolean {
     return refundId != null && refundId > 0L
-  }
-
-  fun isEligibleForMembershipPointEarn(): Boolean {
-    return type == PaymentEventType.PAYMENT_COMPLETED &&
-      paymentStatus == PaymentStatus.COMPLETED &&
-      hasPayAmount() &&
-      !hasRefundReference()
   }
 
   fun skipped() {

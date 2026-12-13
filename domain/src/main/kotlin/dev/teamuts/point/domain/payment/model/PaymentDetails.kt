@@ -2,6 +2,7 @@ package dev.teamuts.point.domain.payment.model
 
 import dev.teamuts.point.domain.payment.constant.PaymentStatus
 import dev.teamuts.shared.domain.model.Money
+import dev.teamuts.shared.domain.model.Point
 import java.time.ZonedDateTime
 
 interface PaymentDetails {
@@ -14,7 +15,7 @@ interface PaymentDetails {
   val paymentType: String
   val paymentStatus: PaymentStatus
   val payAmount: Money
-  val pointAmount: Money
+  val pointAmount: Point
   val payMethodType: String
   val pgProvider: String
   val pgCompletedAt: ZonedDateTime?

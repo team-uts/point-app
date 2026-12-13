@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS `point_balance_transactions`
     operation_type          VARCHAR(32)         NOT NULL COMMENT 'operation type (CREDIT, DEBIT)',
     cash_amount             DECIMAL(15, 2)      NOT NULL COMMENT 'cashable point amount',
     exp_amount              DECIMAL(15, 2)      NOT NULL COMMENT 'expirable point amount',
+    adjust_amount           DECIMAL(15, 2)      NOT NULL COMMENT 'adjustment point amount',
     after_balance_amount    DECIMAL(15, 2)      NOT NULL COMMENT 'point balance amount after transaction',
     currency                CHAR(3)             NOT NULL COMMENT 'currency type (AUD)',
     pay_transaction_id      VARCHAR(50)         NULL COMMENT 'payment transaction ID',

@@ -5,6 +5,7 @@ CREATE TABLE IF NOT EXISTS `point_balances`
     owner_type              VARCHAR(32)         NOT NULL COMMENT 'owner type (USER, TAXI, DRIVER, ...)',
     cash_amount             DECIMAL(15, 2)      NOT NULL COMMENT 'cashable point amount',
     exp_amount              DECIMAL(15, 2)      NOT NULL COMMENT 'expirable point amount',
+    adjust_amount           DECIMAL(15, 2)      NOT NULL COMMENT 'adjustment point amount',
     total_amount            DECIMAL(15, 2)      NOT NULL COMMENT 'total point amount',
     currency                CHAR(3)             NOT NULL COMMENT 'currency type (AUD)',
     status                  VARCHAR(32)         NOT NULL COMMENT 'balance status',

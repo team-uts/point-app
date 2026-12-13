@@ -11,11 +11,13 @@ import dev.teamuts.shared.domain.constant.Currency
 import jakarta.persistence.*
 import java.math.BigDecimal
 import java.time.ZonedDateTime
+import org.hibernate.annotations.DynamicUpdate
 import org.hibernate.annotations.JdbcTypeCode
 import org.hibernate.type.SqlTypes
 
 private const val TABLE_ABBR = "epr"
 
+@DynamicUpdate
 @Entity
 @Table(
   catalog = "point",
@@ -131,6 +133,12 @@ protected constructor(
   @Column(name = "status", nullable = false, comment = "point record status")
   var status: ExpPointRecordStatus = status
     protected set
+
+  fun updateRemainingAmount(model: ExpPointRecord) {
+    remainingAmount = model.remainingAmount.value
+    status = model.status
+    expiredAt = model.expiredAt
+  }
 
   companion object {
     fun of(

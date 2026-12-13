@@ -2,10 +2,13 @@ package dev.teamuts.point.domain.exppoint.service
 
 import dev.teamuts.point.domain.balance.model.PointBalanceTransaction
 import dev.teamuts.point.domain.exppoint.model.ExpPointRecord
+import dev.teamuts.point.domain.exppoint.model.ExpPointRecords
 import dev.teamuts.point.domain.exppoint.model.PointTemplate
 import dev.teamuts.point.domain.exppoint.port.ExpPointRecordReaderPort
 import dev.teamuts.point.domain.exppoint.port.ExpPointRecordStorePort
+import dev.teamuts.point.domain.exppoint.port.ExpPointRecordUpdatePort
 import dev.teamuts.shared.data.annotation.AppTransactional
+import dev.teamuts.shared.domain.model.Point
 import java.time.ZonedDateTime
 import org.springframework.stereotype.Service
 
@@ -13,6 +16,7 @@ import org.springframework.stereotype.Service
 class ExpPointRecordService(
   private val expPointRecordStorePort: ExpPointRecordStorePort,
   private val expPointRecordReaderPort: ExpPointRecordReaderPort,
+  private val expPointRecordUpdatePort: ExpPointRecordUpdatePort,
 ) {
   @AppTransactional
   fun createNewPointRecord(
@@ -32,10 +36,20 @@ class ExpPointRecordService(
   fun getUsableExpPointRecordsWithLock(
     balanceId: Long,
     usedAt: ZonedDateTime,
-  ): List<ExpPointRecord> {
+  ): ExpPointRecords {
     return expPointRecordReaderPort.retrieveAllUsableRecordsByBalanceIdWithLock(
       balanceId = balanceId,
       usedAt = usedAt,
     )
+  }
+
+  @AppTransactional
+  fun updateRemainingPointAfterUse(
+    expPointRecord: ExpPointRecord,
+    usedPoint: Point,
+  ) {
+    expPointRecord.updateWithUsedPoint(usedPoint)
+
+    expPointRecordUpdatePort.updateRemainingAmount(expPointRecord)
   }
 }

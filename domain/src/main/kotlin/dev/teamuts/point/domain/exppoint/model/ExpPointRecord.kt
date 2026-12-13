@@ -3,6 +3,8 @@ package dev.teamuts.point.domain.exppoint.model
 import dev.teamuts.point.domain.balance.constant.OwnerType
 import dev.teamuts.point.domain.balance.model.PointBalanceTransaction
 import dev.teamuts.point.domain.exppoint.constant.ExpPointRecordStatus
+import dev.teamuts.point.domain.exppoint.error.ExpPointErrorCode
+import dev.teamuts.point.domain.exppoint.error.ExpPointException
 import dev.teamuts.shared.domain.annotation.DomainModel
 import dev.teamuts.shared.domain.constant.Currency
 import dev.teamuts.shared.domain.constant.ModelSourceType
@@ -22,11 +24,14 @@ private constructor(
   val pointTransactionId: Long,
   val pointTemplateId: Long,
   val totalAmount: Point,
-  val remainingAmount: Point,
+  remainingAmount: Point,
   val expiresAt: ZonedDateTime,
   expiredAt: ZonedDateTime?,
   status: ExpPointRecordStatus,
 ) : BaseIdentifiableModel<Long>(id, sourceType) {
+  var remainingAmount: Point = remainingAmount
+    private set
+
   var expiredAt: ZonedDateTime? = expiredAt
     private set
 
@@ -80,6 +85,30 @@ private constructor(
         expiredAt = expiredAt,
         status = status,
       )
+    }
+  }
+
+  fun updateWithUsedPoint(usedPoint: Point) {
+    check(
+      remainingAmount.hasSameCurrency(usedPoint) &&
+        remainingAmount.isGreaterThanOrEqualTo(usedPoint),
+    ) {
+      throw ExpPointException(
+        errorCode = ExpPointErrorCode.EXP_POINT_RECORD_CANNOT_UPDATE_AMOUNT,
+        id,
+        remainingAmount.value,
+        usedPoint.value,
+        currency,
+      )
+    }
+
+    // update remaining
+    remainingAmount = remainingAmount.minus(usedPoint)
+
+    // if it has no remaining amount, then update status.
+    if (remainingAmount.isZero) {
+      status = ExpPointRecordStatus.USED
+      expiredAt = AppTimeUtils.getNowTime()
     }
   }
 }

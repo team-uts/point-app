@@ -137,7 +137,7 @@ private constructor(
     // update the total amount based on the transaction
     totalAmount =
       this.balanceAmount.getTotalPoint().also {
-        // check the after balance amount is consistent with the calculated total amount
+        // check that the after balance amount is consistent with the calculated total amount
         check(pointTransaction.isSameAfterBalanceAmount(it)) {
           throw PointBalanceException.of(
             errorCode = PointBalanceErrorCode.INVALID_POINT_TRANSACTION_FOR_CALCULATION,
