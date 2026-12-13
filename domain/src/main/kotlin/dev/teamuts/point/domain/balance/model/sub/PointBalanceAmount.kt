@@ -3,31 +3,59 @@ package dev.teamuts.point.domain.balance.model.sub
 import dev.teamuts.shared.domain.constant.Currency
 import dev.teamuts.shared.domain.model.Point
 import java.math.BigDecimal
+import kotlin.reflect.KProperty1
 
 /** Immutable class representing the amount of points. */
 class PointBalanceAmount
 private constructor(
   val cashAmount: Point,
   val expAmount: Point,
+  val adjustAmount: Point,
 ) {
   val currency: Currency = cashAmount.currency
 
   companion object {
+    val CASH_AMOUNT_PROPERTY: KProperty1<PointBalanceAmount, Point> = PointBalanceAmount::cashAmount
+    val EXP_AMOUNT_PROPERTY: KProperty1<PointBalanceAmount, Point> = PointBalanceAmount::expAmount
+    val ADJUST_AMOUNT_PROPERTY: KProperty1<PointBalanceAmount, Point> =
+      PointBalanceAmount::adjustAmount
+
     fun zero(currency: Currency): PointBalanceAmount {
       return PointBalanceAmount(
         cashAmount = Point.zero(currency),
         expAmount = Point.zero(currency),
+        adjustAmount = Point.zero(currency),
       )
     }
 
     fun of(
       cashAmount: BigDecimal,
       expAmount: BigDecimal,
+      adjustAmount: BigDecimal,
       currency: Currency,
     ): PointBalanceAmount {
       return PointBalanceAmount(
         cashAmount = Point.of(cashAmount, currency),
         expAmount = Point.of(expAmount, currency),
+        adjustAmount = Point.of(adjustAmount, currency),
+      )
+    }
+
+    fun of(
+      cashAmount: Point,
+      expAmount: Point,
+      adjustAmount: Point,
+    ): PointBalanceAmount {
+      require(cashAmount.currency == expAmount.currency) {
+        "Cash amount and exp amount must have the same currency."
+      }
+      require(cashAmount.currency == adjustAmount.currency) {
+        "Cash amount and adjust amount must have the same currency."
+      }
+      return PointBalanceAmount(
+        cashAmount = cashAmount,
+        expAmount = expAmount,
+        adjustAmount = adjustAmount,
       )
     }
   }
@@ -36,6 +64,7 @@ private constructor(
     return PointBalanceAmount(
       cashAmount = this.cashAmount.plus(amount.cashAmount),
       expAmount = this.expAmount.plus(amount.expAmount),
+      adjustAmount = this.adjustAmount.plus(amount.adjustAmount),
     )
   }
 
@@ -43,6 +72,7 @@ private constructor(
     return PointBalanceAmount(
       cashAmount = this.cashAmount.minus(amount.cashAmount),
       expAmount = this.expAmount.minus(amount.expAmount),
+      adjustAmount = this.adjustAmount.minus(amount.adjustAmount),
     )
   }
 
@@ -68,6 +98,6 @@ private constructor(
   }
 
   override fun toString(): String {
-    return "PointBalanceAmount(cashAmount=$cashAmount, expAmount=$expAmount)"
+    return "BalanceAmount(cashAmount=$cashAmount, expAmount=$expAmount)"
   }
 }

@@ -23,6 +23,7 @@ class PointBalanceTransactionConverter {
       operationType = entity.operationType,
       cashAmount = entity.cashAmount,
       expAmount = entity.expAmount,
+      adjustAmount = entity.adjustAmount,
       afterBalanceAmount = entity.afterBalanceAmount,
       currency = entity.currency,
       paymentType = entity.paymentType,

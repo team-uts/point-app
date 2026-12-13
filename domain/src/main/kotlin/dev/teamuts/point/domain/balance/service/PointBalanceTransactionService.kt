@@ -2,6 +2,8 @@ package dev.teamuts.point.domain.balance.service
 
 import dev.teamuts.point.domain.balance.model.PointBalance
 import dev.teamuts.point.domain.balance.model.PointBalanceTransaction
+import dev.teamuts.point.domain.balance.model.sub.PointBalanceAmount
+import dev.teamuts.point.domain.balance.port.PointBalanceTransactionReaderPort
 import dev.teamuts.point.domain.balance.port.PointBalanceTransactionStorePort
 import dev.teamuts.point.domain.exppoint.model.PointEarningDetails
 import dev.teamuts.point.domain.exppoint.model.PointTemplate
@@ -16,6 +18,7 @@ private val log = KotlinLogging.logger {}
 @AppTransactional
 class PointBalanceTransactionService(
   private val pointBalanceTransactionStorePort: PointBalanceTransactionStorePort,
+  private val pointBalanceTransactionReaderPort: PointBalanceTransactionReaderPort,
 ) {
   @AppTransactional
   fun createEarnTransaction(
@@ -41,14 +44,40 @@ class PointBalanceTransactionService(
       }
     }
 
+    // retrieve the latest tx for the point balance to calculate the after balance amount
+    val latestTransaction =
+      pointBalanceTransactionReaderPort.retrieveLatestOneOrNullByBalanceId(pointBalance.id)
+
     val earnPointTransaction =
-      PointBalanceTransaction.earnPoints(
+      PointBalanceTransaction.earnExpPoints(
         pointBalance = pointBalance,
         earningPoint = earningPoint,
         paymentType = payment.paymentType,
         payTransactionId = payment.paymentId.toString(),
+        latestTransaction = latestTransaction,
       )
 
     return pointBalanceTransactionStorePort.store(earnPointTransaction)
+  }
+
+  @AppTransactional
+  fun createRedeemTransaction(
+    pointBalance: PointBalance,
+    redeemAmounts: PointBalanceAmount,
+    payment: PaymentDetails,
+  ): PointBalanceTransaction {
+    // retrieve the latest tx for the point balance to calculate the after balance amount
+    val latestTransaction =
+      pointBalanceTransactionReaderPort.retrieveLatestOneOrNullByBalanceId(pointBalance.id)
+
+    val redeemPointTransaction =
+      PointBalanceTransaction.redeemPoints(
+        pointBalance = pointBalance,
+        redeemAmounts = redeemAmounts,
+        payment = payment,
+        latestTransaction = latestTransaction,
+      )
+
+    return pointBalanceTransactionStorePort.store(redeemPointTransaction)
   }
 }

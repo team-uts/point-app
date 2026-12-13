@@ -18,4 +18,5 @@ CREATE TABLE IF NOT EXISTS `exp_point_records`
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE INDEX ix_epr_balanceid ON exp_point_records (balance_id);
+CREATE INDEX ix_epr_balanceid_status_expiresat ON exp_point_records (balance_id, status, expires_at);
 CREATE INDEX ix_epr_expiresat ON exp_point_records (expires_at);

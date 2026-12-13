@@ -1,0 +1,30 @@
+package dev.teamuts.point.app.api
+
+import dev.teamuts.point.app.api.dto.PointDtoMapper
+import dev.teamuts.point.app.api.dto.PointRedeemRequest
+import dev.teamuts.point.domain.point.usecase.RedeemPointsUseCase
+import io.swagger.v3.oas.annotations.Operation
+import io.swagger.v3.oas.annotations.tags.Tag
+import org.springframework.web.bind.annotation.PostMapping
+import org.springframework.web.bind.annotation.RequestBody
+import org.springframework.web.bind.annotation.RequestMapping
+import org.springframework.web.bind.annotation.RestController
+
+@Tag(name = "Point API", description = "Point Domain")
+@RestController
+@RequestMapping("/v1/points")
+class PointApiController(
+  private val redeemPointsUseCase: RedeemPointsUseCase,
+  private val pointDtoMapper: PointDtoMapper,
+) {
+  @Operation(
+    summary = "Redeem Points",
+    description = "Redeem points for a member to use",
+  )
+  @PostMapping("/redeem")
+  fun redeemPoints(@RequestBody request: PointRedeemRequest) {
+    val command = pointDtoMapper.of(request)
+
+    redeemPointsUseCase.execute(command)
+  }
+}

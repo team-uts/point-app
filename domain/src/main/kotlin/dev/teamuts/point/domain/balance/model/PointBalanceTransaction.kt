@@ -4,6 +4,7 @@ import dev.teamuts.point.domain.balance.constant.BalanceOperationType
 import dev.teamuts.point.domain.balance.constant.BalanceTransactionType
 import dev.teamuts.point.domain.balance.constant.OwnerType
 import dev.teamuts.point.domain.balance.model.sub.PointBalanceAmount
+import dev.teamuts.point.domain.payment.model.PaymentDetails
 import dev.teamuts.shared.domain.annotation.DomainModel
 import dev.teamuts.shared.domain.constant.Currency
 import dev.teamuts.shared.domain.constant.ModelSourceType
@@ -26,18 +27,21 @@ private constructor(
   val payTransactionId: String?,
 ) : BaseIdentifiableModel<Long>(id, sourceType) {
   companion object {
-    fun earnPoints(
+    fun earnExpPoints(
       pointBalance: PointBalance,
       earningPoint: Point,
       paymentType: String?,
       payTransactionId: String?,
+      latestTransaction: PointBalanceTransaction?,
     ): PointBalanceTransaction {
-      val operationType = BalanceOperationType.CREDIT
+      val transactionType = BalanceTransactionType.EARN
+      val operationType = transactionType.resolveOperationType()
 
       val balanceAmount =
         PointBalanceAmount.of(
           cashAmount = BigDecimal.ZERO,
           expAmount = earningPoint.value,
+          adjustAmount = BigDecimal.ZERO,
           currency = earningPoint.currency,
         )
 
@@ -45,16 +49,50 @@ private constructor(
         sourceType = ModelSourceType.LOGIC,
         balanceId = pointBalance.id,
         ownerType = pointBalance.ownerType,
-        transactionType = BalanceTransactionType.EARN,
+        transactionType = transactionType,
         operationType = operationType,
         balanceAmount = balanceAmount,
         afterBalanceAmount =
-          pointBalance.getValidBalanceTotalAmount(
-            newBalanceAmount = balanceAmount,
+          latestTransaction?.calculateNewAfterBalanceAmount(
+            balanceAmount = balanceAmount,
             operationType = operationType,
-          ),
+          )
+            ?: pointBalance.getValidNewBalanceTotalAmount(
+              newBalanceAmount = balanceAmount,
+              operationType = operationType,
+            ),
         paymentType = paymentType,
         payTransactionId = payTransactionId,
+      )
+    }
+
+    fun redeemPoints(
+      pointBalance: PointBalance,
+      redeemAmounts: PointBalanceAmount,
+      payment: PaymentDetails,
+      latestTransaction: PointBalanceTransaction?,
+    ): PointBalanceTransaction {
+      val transactionType = BalanceTransactionType.REDEEM
+      val operationType = transactionType.resolveOperationType()
+
+      return PointBalanceTransaction(
+        sourceType = ModelSourceType.LOGIC,
+        balanceId = pointBalance.id,
+        ownerType = pointBalance.ownerType,
+        transactionType = transactionType,
+        operationType = operationType,
+        balanceAmount = redeemAmounts,
+        afterBalanceAmount =
+          latestTransaction?.calculateNewAfterBalanceAmount(
+            balanceAmount = redeemAmounts,
+            operationType = operationType,
+          )
+            ?: pointBalance.getValidNewBalanceTotalAmount(
+              newBalanceAmount = redeemAmounts,
+              operationType = operationType,
+            ),
+        paymentType = payment.paymentType,
+        payTransactionId = payment.paymentId.toString(),
       )
     }
 
@@ -66,6 +104,7 @@ private constructor(
       operationType: BalanceOperationType,
       cashAmount: BigDecimal,
       expAmount: BigDecimal,
+      adjustAmount: BigDecimal,
       afterBalanceAmount: BigDecimal,
       currency: Currency,
       paymentType: String?,
@@ -82,6 +121,7 @@ private constructor(
           PointBalanceAmount.of(
             cashAmount = cashAmount,
             expAmount = expAmount,
+            adjustAmount = adjustAmount,
             currency = currency,
           ),
         afterBalanceAmount = Point.of(afterBalanceAmount, currency),
@@ -97,5 +137,32 @@ private constructor(
 
   fun isSameAfterBalanceAmount(point: Point): Boolean {
     return point == afterBalanceAmount
+  }
+
+  /**
+   * calculate new after balance amount from the last transaction of member's point balance.
+   *
+   * | txId  | operType | cashAmount | expAmount | afterBalanceAmount |
+   * |-------|----------|------------|-----------|--------------------|
+   * | 43972 | CREDIT   | 1000       | 2000      | **4800**           |
+   * | 23910 | CREDIT   | 500        | 1000      | 1800               |
+   * | 21231 | DEBIT    | 200        | 1000      | 300                |
+   * | 11920 | CREDIT   | 1000       | 500       | 1500               |
+   *
+   * `lastTransaction.afterBalanceAmount [+/-] newBalanceAmount = newAfterBalanceAmount`
+   *
+   * @param balanceAmount new balance amount to be added/subtracted
+   * @param operationType operation type to be performed on the last one's after balance amount
+   * @return new after balance amount.
+   */
+  fun calculateNewAfterBalanceAmount(
+    balanceAmount: PointBalanceAmount,
+    operationType: BalanceOperationType,
+  ): Point {
+    return operationType.calculate(this.afterBalanceAmount, balanceAmount.getTotalPoint())
+  }
+
+  fun hasExpPoints(): Boolean {
+    return balanceAmount.expAmount.isGreaterThanZero
   }
 }

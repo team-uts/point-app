@@ -63,6 +63,7 @@ private constructor(
       ownerType: OwnerType,
       cashAmount: BigDecimal,
       expAmount: BigDecimal,
+      adjustAmount: BigDecimal,
       totalAmount: BigDecimal,
       currency: Currency,
       status: PointBalanceStatus,
@@ -77,6 +78,7 @@ private constructor(
           PointBalanceAmount.of(
             cashAmount = cashAmount,
             expAmount = expAmount,
+            adjustAmount = adjustAmount,
             currency = currency,
           ),
         totalAmount = Point.of(totalAmount, currency),
@@ -91,7 +93,7 @@ private constructor(
   }
 
   /** @return current balance total amount + new balance amount */
-  fun getValidBalanceTotalAmount(
+  fun getValidNewBalanceTotalAmount(
     newBalanceAmount: PointBalanceAmount,
     operationType: BalanceOperationType,
   ): Point {
@@ -149,7 +151,7 @@ private constructor(
     this.lastTransactionId = pointTransaction.id
   }
 
-  fun canUsePoint(pointAmount: Point): Boolean {
+  fun canDebitPoint(pointAmount: Point): Boolean {
     // check currency consistency
     if (totalAmount.currency != pointAmount.currency) {
       throw PointBalanceException.of(
@@ -166,6 +168,24 @@ private constructor(
 
     // total amount >= point amount for usage
     return totalAmount.isGreaterThanOrEqualTo(pointAmount)
+  }
+
+  fun calculateDebitBalanceAmount(debitPoint: Point): PointBalanceAmount {
+    checkActivated()
+
+    // check currency consistency
+    if (balanceAmount.currency != debitPoint.currency) {
+      throw PointBalanceException.of(
+        errorCode = PointBalanceErrorCode.INVALID_POINT_USAGE_CURRENCY,
+        balanceAmount.currency,
+        debitPoint.currency,
+      )
+    }
+
+    return ownerType.debitRule.calculateDebitBalanceAmount(
+      currentBalanceAmount = this.balanceAmount,
+      totalDebitPoint = debitPoint,
+    )
   }
 
   private fun checkActivated() {

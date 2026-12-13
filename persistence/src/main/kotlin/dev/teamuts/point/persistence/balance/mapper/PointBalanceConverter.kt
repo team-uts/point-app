@@ -17,6 +17,7 @@ class PointBalanceConverter {
       ownerType = entity.ownerType,
       cashAmount = entity.cashAmount,
       expAmount = entity.expAmount,
+      adjustAmount = entity.adjustAmount,
       totalAmount = entity.totalAmount,
       currency = entity.currency,
       status = entity.status,

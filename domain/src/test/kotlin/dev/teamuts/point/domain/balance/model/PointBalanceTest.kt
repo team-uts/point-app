@@ -27,6 +27,7 @@ class PointBalanceTest {
         ownerType = OwnerType.USER,
         cashAmount = balanceCashAmount,
         expAmount = balanceExpAmount,
+        adjustAmount = BigDecimal.ZERO,
         totalAmount = balanceTotalAmount,
         currency = Currency.AUD,
         status = PointBalanceStatus.ACTIVE,
@@ -42,7 +43,7 @@ class PointBalanceTest {
     expectedAmount: Point,
   ) {
     val result =
-      givenBalance.getValidBalanceTotalAmount(
+      givenBalance.getValidNewBalanceTotalAmount(
         newBalanceAmount = balanceAmount,
         operationType = operationType,
       )
@@ -70,6 +71,7 @@ class PointBalanceTest {
         operationType = operationType,
         cashAmount = cashAmount,
         expAmount = expAmount,
+        adjustAmount = BigDecimal.ZERO,
         afterBalanceAmount = expectedTotalAmount,
         currency = givenBalance.currency,
         paymentType = "TAXI_FARE",
@@ -96,6 +98,7 @@ class PointBalanceTest {
           PointBalanceAmount.of(
             cashAmount = BigDecimal.ZERO,
             expAmount = BigDecimal("100.00"),
+            adjustAmount = BigDecimal.ZERO,
             currency = Currency.AUD,
           ),
           BalanceOperationType.CREDIT,
@@ -105,6 +108,7 @@ class PointBalanceTest {
           PointBalanceAmount.of(
             cashAmount = BigDecimal("50.00"),
             expAmount = BigDecimal("100.00"),
+            adjustAmount = BigDecimal.ZERO,
             currency = Currency.AUD,
           ),
           BalanceOperationType.DEBIT,

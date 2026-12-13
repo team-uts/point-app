@@ -36,6 +36,7 @@ protected constructor(
   operationType: BalanceOperationType,
   cashAmount: BigDecimal,
   expAmount: BigDecimal,
+  adjustAmount: BigDecimal,
   afterBalanceAmount: BigDecimal,
   currency: Currency,
   paymentType: String?,
@@ -73,6 +74,10 @@ protected constructor(
 
   @Column(name = "exp_amount", nullable = false, comment = "expirable point amount")
   var expAmount: BigDecimal = expAmount
+    protected set
+
+  @Column(name = "adjust_amount", nullable = false, comment = "adjustment point amount")
+  var adjustAmount: BigDecimal = adjustAmount
     protected set
 
   @Column(
@@ -123,6 +128,7 @@ protected constructor(
         operationType = model.operationType,
         cashAmount = model.balanceAmount.cashAmount.value,
         expAmount = model.balanceAmount.expAmount.value,
+        adjustAmount = model.balanceAmount.adjustAmount.value,
         afterBalanceAmount = model.afterBalanceAmount.value,
         currency = model.balanceAmount.currency,
         paymentType = model.paymentType,

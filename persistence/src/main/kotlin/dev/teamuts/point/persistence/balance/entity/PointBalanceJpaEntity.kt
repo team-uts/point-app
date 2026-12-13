@@ -31,6 +31,7 @@ protected constructor(
   ownerType: OwnerType,
   cashAmount: BigDecimal,
   expAmount: BigDecimal,
+  adjustAmount: BigDecimal,
   totalAmount: BigDecimal,
   currency: Currency,
   status: PointBalanceStatus,
@@ -72,6 +73,16 @@ protected constructor(
     protected set
 
   @Column(
+    name = "adjust_amount",
+    nullable = false,
+    precision = 15,
+    scale = 2,
+    comment = "adjustment point amount",
+  )
+  var adjustAmount: BigDecimal = adjustAmount
+    protected set
+
+  @Column(
     name = "total_amount",
     nullable = false,
     precision = 15,
@@ -97,7 +108,7 @@ protected constructor(
     protected set
 
   @Column(name = "last_transaction_id", nullable = true, comment = "last transaction ID")
-  var lastTransactionId: Long? = null
+  var lastTransactionId: Long? = lastTransactionId
     protected set
 
   companion object {
@@ -107,6 +118,7 @@ protected constructor(
         ownerType = model.ownerType,
         cashAmount = model.balanceAmount.cashAmount.value,
         expAmount = model.balanceAmount.expAmount.value,
+        adjustAmount = model.balanceAmount.adjustAmount.value,
         totalAmount = model.totalAmount.value,
         currency = model.currency,
         status = model.status,
@@ -118,6 +130,7 @@ protected constructor(
   fun updateBalanceAmountAndTransactionId(model: PointBalance) {
     this.cashAmount = model.balanceAmount.cashAmount.value
     this.expAmount = model.balanceAmount.expAmount.value
+    this.adjustAmount = model.balanceAmount.adjustAmount.value
     this.totalAmount = model.totalAmount.value
     this.lastTransactionId = model.lastTransactionId
   }

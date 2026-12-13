@@ -27,6 +27,10 @@ private const val TABLE_ABBR = "epr"
         columnList = "balance_id",
       ),
       Index(
+        name = "${PREFIX_INDEX}_${TABLE_ABBR}_balanceid_status_expiresat",
+        columnList = "balance_id, status, expires_at",
+      ),
+      Index(
         name = "${PREFIX_INDEX}_${TABLE_ABBR}_expiresat",
         columnList = "expires_at",
       ),

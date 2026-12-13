@@ -26,7 +26,7 @@ class PointBalanceInfo {
           balanceAmount = pointBalance.totalAmount.value,
           currency = pointBalance.currency,
           status = pointBalance.status,
-          canUse = pointBalance.canUsePoint(amount),
+          canUse = pointBalance.canDebitPoint(amount),
         )
       }
     }
