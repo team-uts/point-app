@@ -1,5 +1,9 @@
 package dev.teamuts.point.domain.balance.dto.app
 
+import dev.teamuts.point.domain.balance.constant.BalanceOperationType
+import dev.teamuts.point.domain.balance.constant.BalanceTransactionType
+import dev.teamuts.point.domain.balance.constant.OwnerType
+import dev.teamuts.point.domain.balance.model.PointBalance
 import dev.teamuts.point.domain.balance.model.PointBalanceTransaction
 import dev.teamuts.shared.domain.constant.Currency
 import java.math.BigDecimal
@@ -7,9 +11,9 @@ import java.math.BigDecimal
 class PointBalanceTransactionInfo {
   data class PointBalanceTransactionView(
     val transactionId: Long,
-    val ownerType: String,
-    val transactionType: String,
-    val operationType: String,
+    val ownerType: OwnerType,
+    val transactionType: BalanceTransactionType,
+    val operationType: BalanceOperationType,
     val cashAmount: BigDecimal,
     val expAmount: BigDecimal,
     val adjustAmount: BigDecimal,
@@ -22,9 +26,9 @@ class PointBalanceTransactionInfo {
       fun of(transaction: PointBalanceTransaction): PointBalanceTransactionView {
         return PointBalanceTransactionView(
           transactionId = transaction.id,
-          ownerType = transaction.ownerType.name,
-          transactionType = transaction.transactionType.name,
-          operationType = transaction.operationType.name,
+          ownerType = transaction.ownerType,
+          transactionType = transaction.transactionType,
+          operationType = transaction.operationType,
           cashAmount = transaction.cashAmount.value,
           expAmount = transaction.expAmount.value,
           adjustAmount = transaction.adjustAmount.value,
@@ -32,6 +36,25 @@ class PointBalanceTransactionInfo {
           currency = transaction.currency,
           payTransactionId = transaction.payTransactionId,
           paymentType = transaction.paymentType,
+        )
+      }
+    }
+  }
+
+  data class GetPointBalanceTransaction(
+    val memberId: Long,
+    val ownerType: OwnerType,
+    val transaction: PointBalanceTransactionView?,
+  ) {
+    companion object {
+      fun of(
+        balance: PointBalance,
+        transaction: PointBalanceTransaction?,
+      ): GetPointBalanceTransaction {
+        return GetPointBalanceTransaction(
+          memberId = balance.memberId,
+          ownerType = balance.ownerType,
+          transaction = transaction?.let { PointBalanceTransactionView.of(it) },
         )
       }
     }

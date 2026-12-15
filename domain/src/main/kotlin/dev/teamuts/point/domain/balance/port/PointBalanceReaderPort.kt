@@ -12,4 +12,10 @@ interface PointBalanceReaderPort {
   ): PointBalance?
 
   fun retrieveByIdWithLock(balanceId: Long): PointBalance
+
+  fun retrieveByUnique(
+    memberId: Long,
+    ownerType: OwnerType,
+    currency: Currency,
+  ): PointBalance
 }

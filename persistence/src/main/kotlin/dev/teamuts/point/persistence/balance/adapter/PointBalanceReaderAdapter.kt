@@ -5,6 +5,7 @@ import dev.teamuts.point.domain.balance.model.PointBalance
 import dev.teamuts.point.domain.balance.port.PointBalanceReaderPort
 import dev.teamuts.point.persistence.balance.mapper.PointBalanceConverter
 import dev.teamuts.point.persistence.balance.repository.PointBalanceRepository
+import dev.teamuts.shared.data.PersistenceErrorCode
 import dev.teamuts.shared.data.PersistenceException
 import dev.teamuts.shared.domain.annotation.PersistenceAdapter
 import dev.teamuts.shared.domain.constant.Currency
@@ -34,5 +35,25 @@ class PointBalanceReaderAdapter(
     return pointBalanceRepository.findWithLockById(balanceId)?.let { entity ->
       pointBalanceConverter.convertToDomainModel(entity)
     } ?: throw PersistenceException.notFound(PointBalance::class.java, balanceId)
+  }
+
+  override fun retrieveByUnique(
+    memberId: Long,
+    ownerType: OwnerType,
+    currency: Currency,
+  ): PointBalance {
+    return pointBalanceRepository
+      .findByMemberIdAndOwnerTypeAndCurrency(
+        memberId = memberId,
+        ownerType = ownerType,
+        currency = currency,
+      )
+      ?.let { entity ->
+        pointBalanceConverter.convertToDomainModel(entity)
+      }
+      ?: throw PersistenceException.of(
+        PersistenceErrorCode.NOT_FOUND,
+        "PointBalance not found for memberId: $memberId, ownerType: $ownerType, currency: $currency",
+      )
   }
 }

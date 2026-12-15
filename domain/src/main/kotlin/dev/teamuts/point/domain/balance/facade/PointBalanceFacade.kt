@@ -24,6 +24,6 @@ class PointBalanceFacade(private val pointBalanceService: PointBalanceService) {
       )
 
     // 2. get point balance with lock
-    return pointBalanceService.getPointBalanceByIdWithLock(pointBalance.id)
+    return pointBalanceService.getPointBalanceWithLock(pointBalance.id)
   }
 }

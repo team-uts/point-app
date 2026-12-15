@@ -17,8 +17,16 @@ class PointBalanceService(
   private val pointBalanceUpdatePort: PointBalanceUpdatePort,
   private val pointBalanceStorePort: PointBalanceStorePort,
 ) {
+  fun getPointBalance(memberId: Long, ownerType: OwnerType, currency: Currency): PointBalance {
+    return pointBalanceReaderPort.retrieveByUnique(
+      memberId = memberId,
+      ownerType = ownerType,
+      currency = currency,
+    )
+  }
+
   @AppTransactional
-  fun getPointBalanceByIdWithLock(balanceId: Long): PointBalance {
+  fun getPointBalanceWithLock(balanceId: Long): PointBalance {
     return pointBalanceReaderPort.retrieveByIdWithLock(balanceId)
   }
 

@@ -1,5 +1,6 @@
 package dev.teamuts.point.domain.balance.service
 
+import dev.teamuts.point.domain.balance.constant.BalanceTransactionType
 import dev.teamuts.point.domain.balance.model.PointBalance
 import dev.teamuts.point.domain.balance.model.PointBalanceTransaction
 import dev.teamuts.point.domain.balance.port.PointBalanceTransactionReaderPort
@@ -77,5 +78,23 @@ class PointBalanceTransactionService(
       )
 
     return pointBalanceTransactionStorePort.store(redeemPointTransaction)
+  }
+
+  fun getPointTransaction(
+    balance: PointBalance,
+    transactionType: BalanceTransactionType,
+    payTransactionId: String,
+  ): PointBalanceTransaction? {
+    return pointBalanceTransactionReaderPort.retrieveOrNullByBalanceIdAndParams(
+      balanceId = balance.id,
+      transactionType = transactionType,
+      payTransactionId = payTransactionId,
+    )
+  }
+
+  fun getPointTransaction(
+    transactionId: Long,
+  ): PointBalanceTransaction? {
+    return pointBalanceTransactionReaderPort.retrieveOrNullById(transactionId)
   }
 }

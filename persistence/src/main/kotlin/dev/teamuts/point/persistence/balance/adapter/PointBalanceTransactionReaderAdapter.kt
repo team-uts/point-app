@@ -1,5 +1,6 @@
 package dev.teamuts.point.persistence.balance.adapter
 
+import dev.teamuts.point.domain.balance.constant.BalanceTransactionType
 import dev.teamuts.point.domain.balance.model.PointBalance
 import dev.teamuts.point.domain.balance.model.PointBalanceTransaction
 import dev.teamuts.point.domain.balance.port.PointBalanceTransactionReaderPort
@@ -31,5 +32,34 @@ class PointBalanceTransactionReaderAdapter(
       ?.let { entity ->
         return pointBalanceTransactionConverter.convertToDomainModel(entity)
       }
+  }
+
+  override fun retrieveOrNullByBalanceIdAndParams(
+    balanceId: Long,
+    transactionType: BalanceTransactionType,
+    payTransactionId: String,
+  ): PointBalanceTransaction? {
+    val balance =
+      pointBalanceRepository.findByIdOrNull(balanceId)
+        ?: throw PersistenceException.notFound(
+          PointBalance::class.java,
+          balanceId,
+        )
+
+    return pointBalanceTransactionRepository
+      .findByBalanceAndTransactionTypeAndPayTransactionId(
+        balance = balance,
+        transactionType = transactionType,
+        payTransactionId = payTransactionId,
+      )
+      ?.let { entity ->
+        pointBalanceTransactionConverter.convertToDomainModel(entity)
+      }
+  }
+
+  override fun retrieveOrNullById(id: Long): PointBalanceTransaction? {
+    return pointBalanceTransactionRepository.findByIdOrNull(id)?.let { entity ->
+      pointBalanceTransactionConverter.convertToDomainModel(entity)
+    }
   }
 }
