@@ -1,5 +1,6 @@
 package dev.teamuts.point.app.api.dto
 
+import dev.teamuts.point.domain.balance.constant.OwnerType
 import dev.teamuts.point.domain.balance.dto.app.PointBalanceCommand
 import dev.teamuts.shared.domain.model.Point
 import org.mapstruct.*
@@ -15,5 +16,9 @@ interface PointBalanceDtoMapper {
     target = "pointAmount",
     expression = "java(Point.of(request.getPointAmount(), request.getCurrency()))",
   )
-  fun of(request: PointUsageValidationRequestParam): PointBalanceCommand.PointUsageValidation
+  fun of(
+    memberId: Long,
+    ownerType: OwnerType,
+    request: PointUsageValidationRequestParam,
+  ): PointBalanceCommand.PointUsageValidation
 }

@@ -6,6 +6,7 @@ import dev.teamuts.point.domain.balance.constant.PointBalanceStatus
 import dev.teamuts.point.domain.balance.error.PointBalanceErrorCode
 import dev.teamuts.point.domain.balance.error.PointBalanceException
 import dev.teamuts.point.domain.balance.model.sub.PointBalanceAmount
+import dev.teamuts.point.domain.balance.model.sub.PointBalanceAmountHolder
 import dev.teamuts.shared.domain.annotation.DomainModel
 import dev.teamuts.shared.domain.constant.Currency
 import dev.teamuts.shared.domain.constant.ModelSourceType
@@ -24,8 +25,8 @@ private constructor(
   totalAmount: Point,
   status: PointBalanceStatus,
   lastTransactionId: Long?,
-) : BaseIdentifiableModel<Long>(id, sourceType) {
-  var balanceAmount: PointBalanceAmount = balanceAmount
+) : BaseIdentifiableModel<Long>(id, sourceType), PointBalanceAmountHolder {
+  override var balanceAmount: PointBalanceAmount = balanceAmount
     private set
 
   var totalAmount: Point = totalAmount
@@ -36,9 +37,6 @@ private constructor(
 
   var lastTransactionId: Long? = lastTransactionId
     private set
-
-  val currency: Currency
-    get() = balanceAmount.currency
 
   companion object {
     fun newActive(
@@ -138,7 +136,7 @@ private constructor(
     }
 
     // check the last transaction ID to ensure the transaction is applied in order
-    lastTransactionId.also {
+    this.lastTransactionId.also {
       checkCondition(it == null || it < pointTransaction.id)
     }
 
@@ -154,7 +152,7 @@ private constructor(
 
     // **UPDATE POINT**
     // update the total amount based on the transaction
-    totalAmount =
+    this.totalAmount =
       this.balanceAmount.getTotalPoint().also {
         // check that the after balance amount is consistent with the calculated total amount
         checkCondition(pointTransaction.isSameAfterBalanceAmount(it))
@@ -200,10 +198,10 @@ private constructor(
     }
 
     // check currency consistency
-    if (balanceAmount.currency != debitPoint.currency) {
+    if (this.currency != debitPoint.currency) {
       throw PointBalanceException.of(
         errorCode = PointBalanceErrorCode.INVALID_POINT_USAGE_CURRENCY,
-        balanceAmount.currency,
+        this.currency,
         debitPoint.currency,
       )
     }
@@ -220,7 +218,7 @@ private constructor(
     check(isActive()) {
       throw PointBalanceException.of(
         errorCode = PointBalanceErrorCode.INVALID_STATUS,
-        status,
+        this.status,
       )
     }
   }

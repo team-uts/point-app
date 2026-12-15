@@ -4,7 +4,8 @@ import dev.teamuts.point.domain.balance.constant.BalanceOperationType
 import dev.teamuts.point.domain.balance.constant.BalanceTransactionType
 import dev.teamuts.point.domain.balance.constant.OwnerType
 import dev.teamuts.point.domain.balance.model.sub.PointBalanceAmount
-import dev.teamuts.point.domain.payment.model.PaymentDetails
+import dev.teamuts.point.domain.balance.model.sub.PointBalanceAmountDetails
+import dev.teamuts.point.domain.payment.dto.PaymentInPointView
 import dev.teamuts.shared.domain.annotation.DomainModel
 import dev.teamuts.shared.domain.constant.Currency
 import dev.teamuts.shared.domain.constant.ModelSourceType
@@ -25,7 +26,7 @@ private constructor(
   val afterBalanceAmount: Point,
   val paymentType: String?,
   val payTransactionId: String?,
-) : BaseIdentifiableModel<Long>(id, sourceType) {
+) : BaseIdentifiableModel<Long>(id, sourceType), PointBalanceAmountDetails by balanceAmount {
   companion object {
     fun earnExpPoints(
       pointBalance: PointBalance,
@@ -68,7 +69,7 @@ private constructor(
 
     fun redeemPoints(
       pointBalance: PointBalance,
-      payment: PaymentDetails,
+      payment: PaymentInPointView,
       latestTransaction: PointBalanceTransaction?,
     ): PointBalanceTransaction {
       val transactionType = BalanceTransactionType.REDEEM
@@ -166,6 +167,6 @@ private constructor(
   }
 
   fun hasExpPoints(): Boolean {
-    return balanceAmount.expAmount.isGreaterThanZero
+    return expAmount.isGreaterThanZero
   }
 }

@@ -8,11 +8,12 @@ import kotlin.reflect.KProperty1
 /** Immutable class representing the amount of points. */
 class PointBalanceAmount
 private constructor(
-  val cashAmount: Point,
-  val expAmount: Point,
-  val adjustAmount: Point,
-) {
-  val currency: Currency = cashAmount.currency
+  override val cashAmount: Point,
+  override val expAmount: Point,
+  override val adjustAmount: Point,
+) : PointBalanceAmountDetails {
+  override val currency: Currency
+    get() = cashAmount.currency
 
   init {
     check(cashAmount.isGreaterThanOrEqualToZero && expAmount.isGreaterThanOrEqualToZero)

@@ -116,9 +116,9 @@ protected constructor(
       return PointBalanceJpaEntity(
         memberId = model.memberId,
         ownerType = model.ownerType,
-        cashAmount = model.balanceAmount.cashAmount.value,
-        expAmount = model.balanceAmount.expAmount.value,
-        adjustAmount = model.balanceAmount.adjustAmount.value,
+        cashAmount = model.cashAmount.value,
+        expAmount = model.expAmount.value,
+        adjustAmount = model.adjustAmount.value,
         totalAmount = model.totalAmount.value,
         currency = model.currency,
         status = model.status,
@@ -128,10 +128,11 @@ protected constructor(
   }
 
   fun updateBalanceAmountAndTransactionId(model: PointBalance) {
-    this.cashAmount = model.balanceAmount.cashAmount.value
-    this.expAmount = model.balanceAmount.expAmount.value
-    this.adjustAmount = model.balanceAmount.adjustAmount.value
+    this.cashAmount = model.cashAmount.value
+    this.expAmount = model.expAmount.value
+    this.adjustAmount = model.adjustAmount.value
     this.totalAmount = model.totalAmount.value
+    this.currency = model.currency
     this.lastTransactionId = model.lastTransactionId
   }
 }

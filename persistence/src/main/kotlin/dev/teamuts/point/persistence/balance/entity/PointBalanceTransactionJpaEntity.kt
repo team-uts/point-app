@@ -26,6 +26,10 @@ private const val TABLE_ABBR = "pbt"
         name = "${PREFIX_INDEX}_${TABLE_ABBR}_balanceid_transactiontype_createdat",
         columnList = "balance_id, transaction_type, created_at",
       ),
+      Index(
+        name = "${PREFIX_INDEX}_${TABLE_ABBR}_paytransactionid_createdat",
+        columnList = "pay_transaction_id, created_at",
+      ),
     ],
 )
 class PointBalanceTransactionJpaEntity
@@ -126,11 +130,11 @@ protected constructor(
         ownerType = model.ownerType,
         transactionType = model.transactionType,
         operationType = model.operationType,
-        cashAmount = model.balanceAmount.cashAmount.value,
-        expAmount = model.balanceAmount.expAmount.value,
-        adjustAmount = model.balanceAmount.adjustAmount.value,
+        cashAmount = model.cashAmount.value,
+        expAmount = model.expAmount.value,
+        adjustAmount = model.adjustAmount.value,
         afterBalanceAmount = model.afterBalanceAmount.value,
-        currency = model.balanceAmount.currency,
+        currency = model.currency,
         paymentType = model.paymentType,
         payTransactionId = model.payTransactionId,
       )

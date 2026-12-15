@@ -5,6 +5,7 @@ import dev.teamuts.point.domain.balance.service.PointBalanceService
 import dev.teamuts.point.domain.balance.service.PointBalanceTransactionService
 import dev.teamuts.point.domain.exppoint.facade.ExpPointExecutor
 import dev.teamuts.point.domain.point.dto.PointCommand
+import dev.teamuts.point.domain.point.dto.PointInfo
 import dev.teamuts.shared.data.annotation.AppTransactional
 import dev.teamuts.shared.domain.annotation.UseCase
 
@@ -16,7 +17,7 @@ class RedeemPointsUseCase(
   private val expPointExecutor: ExpPointExecutor,
 ) {
   @AppTransactional
-  fun execute(command: PointCommand.RedeemPoints) {
+  fun execute(command: PointCommand.RedeemPoints): PointInfo.PointRedeemedCompleted {
     // 1. get point balance with lock
     val pointBalance =
       pointBalanceFacade.getOrCreatePointBalanceWithLock(
@@ -36,11 +37,16 @@ class RedeemPointsUseCase(
     expPointExecutor.recordUseExpPoints(
       pointBalance = pointBalance,
       pointTransaction = pointTransaction,
-      usedAt = requireNotNull(command.payment.pgCompletedAt),
+      usedAt = command.pgTransactedAt,
     )
 
     // 4. update point balance
     pointBalanceService.updateBalanceAfterPointProcess(
+      pointBalance = pointBalance,
+      pointTransaction = pointTransaction,
+    )
+
+    return PointInfo.PointRedeemedCompleted.of(
       pointBalance = pointBalance,
       pointTransaction = pointTransaction,
     )

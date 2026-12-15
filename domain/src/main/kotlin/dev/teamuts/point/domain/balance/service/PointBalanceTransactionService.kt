@@ -6,6 +6,7 @@ import dev.teamuts.point.domain.balance.port.PointBalanceTransactionReaderPort
 import dev.teamuts.point.domain.balance.port.PointBalanceTransactionStorePort
 import dev.teamuts.point.domain.exppoint.model.PointEarningDetails
 import dev.teamuts.point.domain.exppoint.model.PointTemplate
+import dev.teamuts.point.domain.payment.dto.PaymentInPointView
 import dev.teamuts.point.domain.payment.model.PaymentDetails
 import dev.teamuts.shared.data.annotation.AppTransactional
 import io.github.oshai.kotlinlogging.KotlinLogging
@@ -62,7 +63,7 @@ class PointBalanceTransactionService(
   @AppTransactional
   fun createRedeemTransaction(
     pointBalance: PointBalance,
-    payment: PaymentDetails,
+    payment: PaymentInPointView,
   ): PointBalanceTransaction {
     // retrieve the latest tx for the point balance to calculate the after balance amount
     val latestTransaction =

@@ -1,6 +1,6 @@
 package dev.teamuts.point.app.api.dto
 
-import dev.teamuts.point.domain.payment.model.PaymentData
+import dev.teamuts.point.domain.payment.dto.PaymentData
 import dev.teamuts.point.domain.point.dto.PointCommand
 import dev.teamuts.shared.domain.model.Money
 import dev.teamuts.shared.domain.model.Point
@@ -18,11 +18,11 @@ interface PointDtoMapper {
       memberId = request.memberId,
       ownerType = request.ownerType,
       payment = toPaymentData(request),
+      pgTransactedAt = request.pgTransactedAt,
     )
   }
 
   @Mappings(
-    Mapping(target = "refundId", ignore = true),
     Mapping(
       target = "payAmount",
       expression = "java(Money.of(request.getPayAmount(), request.getCurrency()))",

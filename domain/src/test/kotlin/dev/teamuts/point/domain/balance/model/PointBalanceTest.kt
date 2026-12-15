@@ -80,8 +80,8 @@ class PointBalanceTest {
 
     givenBalance.updateBalanceAfterTransaction(transaction)
 
-    assertThat(givenBalance.balanceAmount.cashAmount.value).isEqualTo(expectedCashAmount)
-    assertThat(givenBalance.balanceAmount.expAmount.value).isEqualTo(expectedExpAmount)
+    assertThat(givenBalance.cashAmount.value).isEqualTo(expectedCashAmount)
+    assertThat(givenBalance.expAmount.value).isEqualTo(expectedExpAmount)
     assertThat(givenBalance.totalAmount.value).isEqualTo(expectedTotalAmount)
     assertThat(givenBalance.lastTransactionId).isEqualTo(transaction.id)
   }

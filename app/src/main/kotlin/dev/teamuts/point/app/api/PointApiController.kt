@@ -2,7 +2,9 @@ package dev.teamuts.point.app.api
 
 import dev.teamuts.point.app.api.dto.PointDtoMapper
 import dev.teamuts.point.app.api.dto.PointRedeemRequest
+import dev.teamuts.point.domain.point.dto.PointInfo
 import dev.teamuts.point.domain.point.usecase.RedeemPointsUseCase
+import dev.teamuts.shared.http.response.ApiCommonResponse
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.tags.Tag
 import org.springframework.web.bind.annotation.PostMapping
@@ -22,9 +24,13 @@ class PointApiController(
     description = "Redeem points for a member to use",
   )
   @PostMapping("/redeem")
-  fun redeemPoints(@RequestBody request: PointRedeemRequest) {
+  fun redeemPoints(
+    @RequestBody request: PointRedeemRequest,
+  ): ApiCommonResponse<PointInfo.PointRedeemedCompleted> {
     val command = pointDtoMapper.of(request)
 
-    redeemPointsUseCase.execute(command)
+    val result = redeemPointsUseCase.execute(command)
+
+    return ApiCommonResponse.success(result)
   }
 }

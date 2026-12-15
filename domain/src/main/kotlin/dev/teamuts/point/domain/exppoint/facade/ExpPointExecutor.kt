@@ -86,7 +86,7 @@ class ExpPointExecutor(
       )
 
     expPointRecords.recordUsedPointForEach(
-      usedPoint = pointTransaction.balanceAmount.expAmount,
+      usedPoint = pointTransaction.expAmount,
     ) { expPointRecord, eachUsedPoint ->
       // create expirable point record mapping
       expPointRecordMappingService.createNewMapping(

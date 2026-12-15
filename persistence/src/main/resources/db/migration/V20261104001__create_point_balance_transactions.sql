@@ -20,3 +20,4 @@ CREATE TABLE IF NOT EXISTS `point_balance_transactions`
 
 CREATE INDEX ix_pbt_balanceid_createdat ON point_balance_transactions (balance_id, created_at);
 CREATE INDEX ix_pbt_balanceid_transactiontype_createdat ON point_balance_transactions (balance_id, transaction_type, created_at);
+CREATE INDEX ix_pbt_paytransactionid_createdat ON point_balance_transactions (pay_transaction_id, created_at);
