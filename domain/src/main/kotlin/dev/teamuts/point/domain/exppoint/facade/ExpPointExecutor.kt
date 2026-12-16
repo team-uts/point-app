@@ -13,7 +13,6 @@ import dev.teamuts.point.domain.exppoint.service.ExpPointRecordService
 import dev.teamuts.point.domain.exppoint.service.PointTemplateService
 import dev.teamuts.point.domain.payment.model.PaymentDetails
 import dev.teamuts.shared.data.annotation.AppTransactional
-import dev.teamuts.shared.error.exception.ApiInternalException
 import java.time.ZonedDateTime
 import org.springframework.stereotype.Service
 
@@ -27,7 +26,6 @@ class ExpPointExecutor(
   private val expPointRecordMappingService: ExpPointRecordMappingService,
 ) {
   @AppTransactional
-  @Throws(ApiInternalException::class)
   fun issueEarningPoints(
     memberId: Long,
     ownerType: OwnerType,

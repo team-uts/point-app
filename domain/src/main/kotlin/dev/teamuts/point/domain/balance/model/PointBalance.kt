@@ -143,7 +143,7 @@ private constructor(
 
     // check the negative balance condition.
     if (this.ownerType.allowNegative.not()) {
-      checkCondition(this.balanceAmount.hasNegativeAmount())
+      checkCondition(this.balanceAmount.hasNegativeAmount().not())
     }
 
     // **UPDATE POINT**

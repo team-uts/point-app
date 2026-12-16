@@ -3,7 +3,6 @@ package dev.teamuts.point.domain.task.facade
 import dev.teamuts.point.domain.payment.model.PaymentEvent
 import dev.teamuts.point.domain.payment.service.PaymentEventService
 import dev.teamuts.point.domain.task.facade.generator.ProcessingTaskGeneratorProvider
-import dev.teamuts.point.domain.task.facade.processor.ProcessingTaskProcessorProvider
 import dev.teamuts.point.domain.task.model.ProcessingTasks
 import dev.teamuts.shared.error.exception.SystemException
 import io.github.oshai.kotlinlogging.KotlinLogging
@@ -15,7 +14,7 @@ private val log = KotlinLogging.logger {}
 class ProcessingTaskFacade(
   private val paymentEventService: PaymentEventService,
   private val processingTaskGeneratorProvider: ProcessingTaskGeneratorProvider,
-  private val processingTaskProcessorProvider: ProcessingTaskProcessorProvider,
+  private val processingTaskExecutor: ProcessingTaskExecutor,
 ) {
   fun executeTasksFromEvent(paymentEventId: Long) {
     // retrieve the payment event
@@ -39,7 +38,7 @@ class ProcessingTaskFacade(
       // the task must have PaymentEvent and PointEarning (if any) in this step.
       processingTasks.forEach { task ->
         // if it's already completed, pass the task.
-        processingTaskProcessorProvider.getInstance(task.type).process(task)
+        processingTaskExecutor.executeProcessingTask(task)
       }
 
       paymentEventService.completePaymentEvent(paymentEvent)
