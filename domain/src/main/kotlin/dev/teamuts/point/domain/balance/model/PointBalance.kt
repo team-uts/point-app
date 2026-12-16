@@ -39,17 +39,13 @@ private constructor(
     private set
 
   companion object {
-    fun newActive(
-      memberId: Long,
-      ownerType: OwnerType,
-      currency: Currency,
-    ): PointBalance {
+    fun newActive(pointBalanceUnique: PointBalanceUnique): PointBalance {
       return PointBalance(
         sourceType = ModelSourceType.LOGIC,
-        memberId = memberId,
-        ownerType = ownerType,
-        balanceAmount = PointBalanceAmount.zero(currency),
-        totalAmount = Point.zero(currency),
+        memberId = pointBalanceUnique.memberId,
+        ownerType = pointBalanceUnique.ownerType,
+        balanceAmount = PointBalanceAmount.zero(pointBalanceUnique.currency),
+        totalAmount = Point.zero(pointBalanceUnique.currency),
         status = PointBalanceStatus.ACTIVE,
         lastTransactionId = null,
       )

@@ -4,6 +4,7 @@ import dev.teamuts.point.domain.balance.constant.OwnerType
 import dev.teamuts.point.domain.balance.facade.PointBalanceFacade
 import dev.teamuts.point.domain.balance.model.PointBalance
 import dev.teamuts.point.domain.balance.model.PointBalanceTransaction
+import dev.teamuts.point.domain.balance.model.PointBalanceUnique
 import dev.teamuts.point.domain.balance.service.PointBalanceService
 import dev.teamuts.point.domain.balance.service.PointBalanceTransactionService
 import dev.teamuts.point.domain.exppoint.model.PointEarningDetails
@@ -36,9 +37,12 @@ class ExpPointExecutor(
     // 1. Retrieve point balance
     val pointBalance =
       pointBalanceFacade.getOrCreatePointBalanceWithLock(
-        memberId = memberId,
-        ownerType = ownerType,
-        currency = paymentDetails.payAmount.currency,
+        pointBalanceUnique =
+          PointBalanceUnique.of(
+            memberId = memberId,
+            ownerType = ownerType,
+            currency = paymentDetails.payAmount.currency,
+          ),
       )
 
     // 2. Retrieve point template

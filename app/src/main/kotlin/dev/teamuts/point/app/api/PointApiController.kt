@@ -1,7 +1,7 @@
 package dev.teamuts.point.app.api
 
 import dev.teamuts.point.app.api.dto.PointDtoMapper
-import dev.teamuts.point.app.api.dto.PointRedeemRequest
+import dev.teamuts.point.app.api.dto.PointRedeemRequestDto
 import dev.teamuts.point.domain.point.dto.PointInfo
 import dev.teamuts.point.domain.point.usecase.RedeemPointsUseCase
 import dev.teamuts.shared.http.response.ApiCommonResponse
@@ -25,7 +25,7 @@ class PointApiController(
   )
   @PostMapping("/redeem")
   fun redeemPoints(
-    @RequestBody request: PointRedeemRequest,
+    @RequestBody request: PointRedeemRequestDto,
   ): ApiCommonResponse<PointInfo.PointRedeemedCompleted> {
     val command = pointDtoMapper.of(request)
 

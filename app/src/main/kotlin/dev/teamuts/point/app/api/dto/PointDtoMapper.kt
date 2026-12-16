@@ -13,7 +13,7 @@ import org.mapstruct.*
   imports = [Money::class, Point::class],
 )
 interface PointDtoMapper {
-  fun of(request: PointRedeemRequest): PointCommand.RedeemPoints {
+  fun of(request: PointRedeemRequestDto): PointCommand.RedeemPoints {
     return PointCommand.RedeemPoints(
       memberId = request.memberId,
       ownerType = request.ownerType,
@@ -32,5 +32,5 @@ interface PointDtoMapper {
       expression = "java(Point.of(request.getPointAmount(), request.getCurrency()))",
     ),
   )
-  fun toPaymentData(request: PointRedeemRequest): PaymentData
+  fun toPaymentData(request: PointRedeemRequestDto): PaymentData
 }

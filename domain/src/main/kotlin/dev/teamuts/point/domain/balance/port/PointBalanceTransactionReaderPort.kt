@@ -1,6 +1,5 @@
 package dev.teamuts.point.domain.balance.port
 
-import dev.teamuts.point.domain.balance.constant.BalanceTransactionType
 import dev.teamuts.point.domain.balance.model.PointBalanceTransaction
 
 interface PointBalanceTransactionReaderPort {
@@ -8,7 +7,7 @@ interface PointBalanceTransactionReaderPort {
 
   fun retrieveOrNullByBalanceIdAndParams(
     balanceId: Long,
-    transactionType: BalanceTransactionType,
+    paymentType: String,
     payTransactionId: String,
   ): PointBalanceTransaction?
 

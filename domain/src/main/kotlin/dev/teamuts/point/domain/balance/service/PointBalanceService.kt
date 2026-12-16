@@ -1,13 +1,12 @@
 package dev.teamuts.point.domain.balance.service
 
-import dev.teamuts.point.domain.balance.constant.OwnerType
 import dev.teamuts.point.domain.balance.model.PointBalance
 import dev.teamuts.point.domain.balance.model.PointBalanceTransaction
+import dev.teamuts.point.domain.balance.model.PointBalanceUnique
 import dev.teamuts.point.domain.balance.port.PointBalanceReaderPort
 import dev.teamuts.point.domain.balance.port.PointBalanceStorePort
 import dev.teamuts.point.domain.balance.port.PointBalanceUpdatePort
 import dev.teamuts.shared.data.annotation.AppTransactional
-import dev.teamuts.shared.domain.constant.Currency
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Propagation
 
@@ -17,12 +16,8 @@ class PointBalanceService(
   private val pointBalanceUpdatePort: PointBalanceUpdatePort,
   private val pointBalanceStorePort: PointBalanceStorePort,
 ) {
-  fun getPointBalance(memberId: Long, ownerType: OwnerType, currency: Currency): PointBalance {
-    return pointBalanceReaderPort.retrieveByUnique(
-      memberId = memberId,
-      ownerType = ownerType,
-      currency = currency,
-    )
+  fun getPointBalance(pointBalanceUnique: PointBalanceUnique): PointBalance {
+    return pointBalanceReaderPort.retrieveByUnique(pointBalanceUnique)
   }
 
   @AppTransactional
@@ -40,23 +35,9 @@ class PointBalanceService(
    * Therefore, it should check first if the balance exists or not before locking.
    */
   @AppTransactional(propagation = Propagation.REQUIRES_NEW)
-  fun getOrCreateNewActiveBalanceSeparately(
-    memberId: Long,
-    ownerType: OwnerType,
-    currency: Currency,
-  ): PointBalance {
-    return pointBalanceReaderPort.retrieveOrNullByUnique(
-      memberId = memberId,
-      ownerType = ownerType,
-      currency = currency,
-    )
-      ?: pointBalanceStorePort.store(
-        PointBalance.newActive(
-          memberId = memberId,
-          ownerType = ownerType,
-          currency = currency,
-        ),
-      )
+  fun getOrCreateNewActiveBalanceSeparately(pointBalanceUnique: PointBalanceUnique): PointBalance {
+    return pointBalanceReaderPort.retrieveOrNullByUnique(pointBalanceUnique)
+      ?: pointBalanceStorePort.store(PointBalance.newActive(pointBalanceUnique))
   }
 
   @AppTransactional

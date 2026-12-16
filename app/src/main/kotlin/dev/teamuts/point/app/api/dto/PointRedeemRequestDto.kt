@@ -5,7 +5,7 @@ import dev.teamuts.shared.domain.constant.Currency
 import java.math.BigDecimal
 import java.time.ZonedDateTime
 
-data class PointRedeemRequest(
+data class PointRedeemRequestDto(
   val memberId: Long,
   val ownerType: OwnerType,
   val paymentId: Long,

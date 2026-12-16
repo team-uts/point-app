@@ -1,6 +1,7 @@
 package dev.teamuts.point.domain.point.usecase
 
 import dev.teamuts.point.domain.balance.facade.PointBalanceFacade
+import dev.teamuts.point.domain.balance.model.PointBalanceUnique
 import dev.teamuts.point.domain.balance.service.PointBalanceService
 import dev.teamuts.point.domain.balance.service.PointBalanceTransactionService
 import dev.teamuts.point.domain.exppoint.facade.ExpPointExecutor
@@ -21,9 +22,12 @@ class RedeemPointsUseCase(
     // 1. get point balance with lock
     val pointBalance =
       pointBalanceFacade.getOrCreatePointBalanceWithLock(
-        memberId = command.memberId,
-        ownerType = command.ownerType,
-        currency = command.payment.currency,
+        pointBalanceUnique =
+          PointBalanceUnique.of(
+            memberId = command.memberId,
+            ownerType = command.ownerType,
+            currency = command.payment.currency,
+          ),
       )
 
     // 2. create point transaction for redeeming points

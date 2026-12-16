@@ -10,9 +10,5 @@ class PointCommand {
     val ownerType: OwnerType,
     val payment: PaymentData,
     val pgTransactedAt: ZonedDateTime,
-  ) {
-    data class Payment(
-      val paymentId: Long,
-    )
-  }
+  )
 }

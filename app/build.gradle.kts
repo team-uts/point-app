@@ -33,6 +33,7 @@ dependencies {
 
   implementation(libs.spring.boot.starter.actuator)
   implementation(libs.spring.boot.starter.security)
+  implementation(libs.spring.boot.starter.validation)
 
   // mapstruct for dto mapping (https://mapstruct.org/documentation/reference-guide/)
   implementation(libs.mapstruct.core)

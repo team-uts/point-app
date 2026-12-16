@@ -1,11 +1,12 @@
 package dev.teamuts.point.app.api.dto
 
-import dev.teamuts.point.domain.balance.constant.OwnerType
-import dev.teamuts.point.domain.balance.dto.app.PointBalanceCommand
-import dev.teamuts.shared.domain.constant.Currency
+import dev.teamuts.point.domain.balance.dto.app.PointBalanceQuery
+import dev.teamuts.point.domain.balance.model.PointBalanceUnique
 import dev.teamuts.shared.domain.model.Point
-import java.math.BigDecimal
-import org.mapstruct.*
+import org.mapstruct.InjectionStrategy
+import org.mapstruct.Mapper
+import org.mapstruct.MappingConstants
+import org.mapstruct.ReportingPolicy
 
 @Mapper(
   componentModel = MappingConstants.ComponentModel.SPRING,
@@ -14,14 +15,7 @@ import org.mapstruct.*
   imports = [Point::class],
 )
 interface PointBalanceDtoMapper {
-  @Mapping(
-    target = "pointAmount",
-    expression = "java(Point.of(pointAmount, currency))",
-  )
-  fun of(
-    memberId: Long,
-    ownerType: OwnerType,
-    currency: Currency,
-    pointAmount: BigDecimal,
-  ): PointBalanceCommand.PointUsageValidation
+  fun of(param: GetPointBalanceTransactionParam): PointBalanceQuery.GetPointBalanceTransaction
+
+  fun of(path: PointBalancePath): PointBalanceUnique
 }

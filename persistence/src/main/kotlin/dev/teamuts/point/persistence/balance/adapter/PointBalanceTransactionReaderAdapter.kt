@@ -1,6 +1,5 @@
 package dev.teamuts.point.persistence.balance.adapter
 
-import dev.teamuts.point.domain.balance.constant.BalanceTransactionType
 import dev.teamuts.point.domain.balance.model.PointBalance
 import dev.teamuts.point.domain.balance.model.PointBalanceTransaction
 import dev.teamuts.point.domain.balance.port.PointBalanceTransactionReaderPort
@@ -36,7 +35,7 @@ class PointBalanceTransactionReaderAdapter(
 
   override fun retrieveOrNullByBalanceIdAndParams(
     balanceId: Long,
-    transactionType: BalanceTransactionType,
+    paymentType: String,
     payTransactionId: String,
   ): PointBalanceTransaction? {
     val balance =
@@ -47,9 +46,9 @@ class PointBalanceTransactionReaderAdapter(
         )
 
     return pointBalanceTransactionRepository
-      .findByBalanceAndTransactionTypeAndPayTransactionId(
+      .findByBalanceAndPaymentTypeAndPayTransactionId(
         balance = balance,
-        transactionType = transactionType,
+        paymentType = paymentType,
         payTransactionId = payTransactionId,
       )
       ?.let { entity ->
