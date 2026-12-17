@@ -7,12 +7,14 @@ import dev.teamuts.point.domain.balance.model.PointBalanceTransaction
 import dev.teamuts.point.domain.balance.model.PointBalanceUnique
 import dev.teamuts.point.domain.balance.service.PointBalanceService
 import dev.teamuts.point.domain.balance.service.PointBalanceTransactionService
+import dev.teamuts.point.domain.exppoint.model.ExpPointRecord
 import dev.teamuts.point.domain.exppoint.model.PointEarningDetails
 import dev.teamuts.point.domain.exppoint.service.ExpPointRecordMappingService
 import dev.teamuts.point.domain.exppoint.service.ExpPointRecordService
 import dev.teamuts.point.domain.exppoint.service.PointTemplateService
 import dev.teamuts.point.domain.payment.model.PaymentDetails
 import dev.teamuts.shared.data.annotation.AppTransactional
+import dev.teamuts.shared.domain.model.Point
 import java.time.ZonedDateTime
 import org.springframework.stereotype.Service
 
@@ -89,7 +91,7 @@ class ExpPointExecutor(
 
     expPointRecords.recordUsedPointForEach(
       usedPoint = pointTransaction.expAmount,
-    ) { expPointRecord, eachUsedPoint ->
+    ) { expPointRecord: ExpPointRecord, eachUsedPoint: Point ->
       // create expirable point record mapping
       expPointRecordMappingService.createNewMapping(
         expPointRecord = expPointRecord,
