@@ -20,7 +20,7 @@ class PaymentRefundEventMessage(
   val pointAmount: BigDecimal,
   val currency: Currency,
   val payMethodType: String,
-  val pgProvider: String,
+  val extPayProvider: String,
 ) : BaseEventMessage(identifier) {
   fun resolvePaymentStatus(): PaymentStatus {
     return PaymentStatus.fromRaw(paymentStatus)

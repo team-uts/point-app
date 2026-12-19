@@ -20,7 +20,7 @@ class PaymentEventMessage(
   val pointAmount: BigDecimal,
   val currency: Currency,
   val payMethodType: String,
-  val pgProvider: String,
+  val extPayProvider: String,
   val pgCompletedAt: ZonedDateTime?,
 ) : BaseEventMessage(identifier) {
   fun resolvePaymentStatus(): PaymentStatus {

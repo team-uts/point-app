@@ -50,7 +50,7 @@ protected constructor(
   pointAmount: BigDecimal,
   currency: Currency,
   payMethodType: String,
-  pgProvider: String,
+  extPayProvider: String,
   pgCompletedAt: ZonedDateTime?,
 ) : BaseTimeEntity() {
   @Id
@@ -187,8 +187,8 @@ protected constructor(
   var payMethodType: String = payMethodType
     protected set
 
-  @Column(name = "pg_provider", nullable = false, length = 32, comment = "PG provider")
-  var pgProvider: String = pgProvider
+  @Column(name = "ext_pay_provider", nullable = false, length = 32, comment = "PG provider")
+  var extPayProvider: String = extPayProvider
     protected set
 
   @Column(
@@ -221,7 +221,7 @@ protected constructor(
         pointAmount = model.pointAmount.value,
         currency = model.currency,
         payMethodType = model.payMethodType,
-        pgProvider = model.pgProvider,
+        extPayProvider = model.extPayProvider,
         pgCompletedAt = model.pgCompletedAt,
       )
     }

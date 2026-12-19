@@ -18,7 +18,7 @@ interface PaymentDetails {
   val payAmount: Money
   val pointAmount: Point
   val payMethodType: String
-  val pgProvider: String
+  val extPayProvider: String
   val pgCompletedAt: ZonedDateTime?
 
   val currency: Currency

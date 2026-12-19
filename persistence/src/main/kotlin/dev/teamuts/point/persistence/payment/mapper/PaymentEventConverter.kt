@@ -35,7 +35,7 @@ class PaymentEventConverter {
       pointAmount = entity.pointAmount,
       currency = entity.currency,
       payMethodType = entity.payMethodType,
-      pgProvider = entity.pgProvider,
+      extPayProvider = entity.extPayProvider,
       pgCompletedAt = entity.pgCompletedAt,
     )
   }
