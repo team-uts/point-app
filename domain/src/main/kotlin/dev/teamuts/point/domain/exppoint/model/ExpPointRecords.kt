@@ -15,7 +15,7 @@ class ExpPointRecords(records: List<ExpPointRecord>) :
   /**
    * Records the used points for each ExpPointRecord in the collection.
    *
-   * >> Total used points: 2,000
+   * > Total used points: 2,000
    *
    * | id  | totalAmount | remainingAmount | expiresAt  | usedPoint | afterRemaining |
    * |-----|-------------|-----------------|------------|-----------|----------------|
