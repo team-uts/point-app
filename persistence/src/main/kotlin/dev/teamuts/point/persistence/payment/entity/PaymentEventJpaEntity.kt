@@ -51,7 +51,7 @@ protected constructor(
   currency: Currency,
   payMethodType: String,
   extPayProvider: String,
-  pgCompletedAt: ZonedDateTime?,
+  payCompletedAt: ZonedDateTime?,
 ) : BaseTimeEntity() {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -192,12 +192,12 @@ protected constructor(
     protected set
 
   @Column(
-    name = "pg_completed_at",
+    name = "pay_completed_at",
     nullable = true,
     columnDefinition = "DATETIME(6)",
     comment = "PG completed at",
   )
-  var pgCompletedAt: ZonedDateTime? = pgCompletedAt
+  var payCompletedAt: ZonedDateTime? = payCompletedAt
     protected set
 
   companion object {
@@ -222,7 +222,7 @@ protected constructor(
         currency = model.currency,
         payMethodType = model.payMethodType,
         extPayProvider = model.extPayProvider,
-        pgCompletedAt = model.pgCompletedAt,
+        payCompletedAt = model.payCompletedAt,
       )
     }
   }

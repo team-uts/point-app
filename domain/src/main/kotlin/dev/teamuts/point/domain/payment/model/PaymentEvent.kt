@@ -34,7 +34,7 @@ private constructor(
   override val pointAmount: Point,
   override val payMethodType: String,
   override val extPayProvider: String,
-  override val pgCompletedAt: ZonedDateTime?,
+  override val payCompletedAt: ZonedDateTime?,
 ) : BaseIdentifiableModel<Long>(id, sourceType), PaymentDetails {
   var status: PaymentEventStatus = status
     private set
@@ -59,7 +59,7 @@ private constructor(
         pointAmount = Point.of(message.pointAmount, message.currency),
         payMethodType = message.payMethodType,
         extPayProvider = message.extPayProvider,
-        pgCompletedAt = message.pgCompletedAt,
+        payCompletedAt = message.payCompletedAt,
       )
     }
 
@@ -81,7 +81,7 @@ private constructor(
       currency: Currency,
       payMethodType: String,
       extPayProvider: String,
-      pgCompletedAt: ZonedDateTime?,
+      payCompletedAt: ZonedDateTime?,
     ): PaymentEvent {
       return PaymentEvent(
         id = id,
@@ -102,7 +102,7 @@ private constructor(
         pointAmount = Point.of(pointAmount, currency),
         payMethodType = payMethodType,
         extPayProvider = extPayProvider,
-        pgCompletedAt = pgCompletedAt,
+        payCompletedAt = payCompletedAt,
       )
     }
   }
@@ -159,7 +159,7 @@ private constructor(
       pointAmount = this.pointAmount,
       payMethodType = this.payMethodType,
       extPayProvider = this.extPayProvider,
-      pgCompletedAt = this.pgCompletedAt,
+      payCompletedAt = this.payCompletedAt,
     )
   }
 }

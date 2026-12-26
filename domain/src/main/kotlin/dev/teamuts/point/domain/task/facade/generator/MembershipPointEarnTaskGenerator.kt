@@ -22,7 +22,7 @@ class MembershipPointEarnTaskGenerator(
     val membershipEligibility =
       membershipService.getMembershipEligibility(
         memberId = paymentEvent.memberId,
-        transactedAt = requireNotNull(paymentEvent.pgCompletedAt),
+        transactedAt = requireNotNull(paymentEvent.payCompletedAt),
       )
 
     // 2. if not eligible for membership point earning, stop generating the task

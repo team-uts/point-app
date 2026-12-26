@@ -34,7 +34,7 @@ class PointBalanceTransactionService(
     val issuancePoint =
       pointTemplate.calculateIssuancePoint(
         baseAmount = payment.payAmount,
-        dateTime = requireNotNull(payment.pgCompletedAt),
+        dateTime = requireNotNull(payment.payCompletedAt),
       )
 
     if (issuancePoint != earningPoint) {

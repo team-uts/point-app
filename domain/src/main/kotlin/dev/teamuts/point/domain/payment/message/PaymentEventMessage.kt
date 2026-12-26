@@ -21,7 +21,7 @@ class PaymentEventMessage(
   val currency: Currency,
   val payMethodType: String,
   val extPayProvider: String,
-  val pgCompletedAt: ZonedDateTime?,
+  val payCompletedAt: ZonedDateTime?,
 ) : BaseEventMessage(identifier) {
   fun resolvePaymentStatus(): PaymentStatus {
     return PaymentStatus.fromRaw(paymentStatus)
